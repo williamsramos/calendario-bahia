@@ -111,32 +111,32 @@ return false;
 
 // 📊 Matriz com os dados atualizados da classificação da Serie A - 2026
 const dadosClassificacao = [
-{ pos: 1, clube: "Flamengo", slug: "flamengo", pts: 79, pj: 35, vit: 24, e: 7, der: 4, gm: 73, gc: 30, sg: 43, ultimas: ["V", "V", "V", "V", "V"], proximo: "palmeiras", status: "libertadores_fase_grupos" },
-{ pos: 2, clube: "Palmeiras", slug: "palmeiras", pts: 73, pj: 35, vit: 21, e: 10, der: 4, gm: 63, gc: 25, sg: 38, ultimas: ["V", "V", "E", "V", "D"], proximo: "flamengo", status: "libertadores_fase_grupos" },
-{ pos: 3, clube: "Cruzeiro", slug: "cruzeiro", pts: 63, pj: 35, vit: 19, e: 6, der: 10, gm: 57, gc: 49, sg: 8, ultimas: ["V", "V", "V", "V", "V"], proximo: "chapecoense", status: "libertadores_fase_grupos" },
-{ pos: 4, clube: "Fluminense", slug: "fluminense", pts: 60, pj: 35, vit: 17, e: 9, der: 9, gm: 56, gc: 42, sg: 14, ultimas: ["D", "D", "V", "V", "V"], proximo: "mirassol", status: "libertadores_fase_grupos" },
-{ pos: 5, clube: "Athletico-PR", slug: "athletico-pr", pts: 54, pj: 35, vit: 15, e: 9, der: 11, gm: 52, gc: 45, sg: 7, ultimas: ["D", "E", "D", "D", "D"], proximo: "remo", status: "pre_libertadores" },
-{ pos: 6, clube: "Bahia", slug: "bahia", pts: 54, pj: 35, vit: 14, e: 12, der: 9, gm: 50, gc: 45, sg: 5, ultimas: ["D", "E", "V", "D", "E"], proximo: "coritiba", status: "sul_americana" },
-{ pos: 7, clube: "Atlético-MG", slug: "atletico-mg", pts: 51, pj: 35, vit: 14, e: 9, der: 12, gm: 44, gc: 40, sg: 4, ultimas: ["V", "D", "D", "D", "E"], proximo: "corinthians", status: "sul_americana" },
-{ pos: 8, clube: "Santos", slug: "santos", pts: 50, pj: 35, vit: 13, e: 11, der: 11, gm: 51, gc: 49, sg: 2, ultimas: ["V", "E", "E", "D", "V"], proximo: "gremio", status: "sul_americana" },
-{ pos: 9, clube: "Bragantino", slug: "bragantino", pts: 47, pj: 35, vit: 13, e: 8, der: 14, gm: 45, gc: 41, sg: 4, ultimas: ["E", "D", "V", "V", "D"], proximo: "vasco", status: "sul_americana" },
-{ pos: 10, clube: "Vasco da Gama", slug: "vasco", pts: 47, pj: 35, vit: 13, e: 8, der: 14, gm: 47, gc: 51, sg: -4, ultimas: ["V", "D", "V", "V", "V"], proximo: "bragantino", status: "sul_americana" },
-{ pos: 11, clube: "São Paulo", slug: "sao-paulo", pts: 44, pj: 35, vit: 12, e: 8, der: 15, gm: 39, gc: 40, sg: -1, ultimas: ["V", "E", "D", "E", "D"], proximo: "botafogo", status: "sul_americana" },
-{ pos: 12, clube: "Botafogo", slug: "botafogo", pts: 42, pj: 35, vit: 11, e: 9, der: 15, gm: 46, gc: 57, sg: -11, ultimas: ["V", "D", "D", "V", "D"], proximo: "sao-paulo", status: "neutro" },
-{ pos: 13, clube: "Coritiba", slug: "coritiba", pts: 42, pj: 35, vit: 11, e: 9, der: 15, gm: 40, gc: 52, sg: -12, ultimas: ["D", "D", "V", "D", "D"], proximo: "bahia", status: "neutro" },
-{ pos: 14, clube: "Vitória", slug: "vitoria", pts: 41, pj: 35, vit: 11, e: 8, der: 16, gm: 37, gc: 52, sg: -15, ultimas: ["E", "E", "D", "D", "V"], proximo: "internacional", status: "neutro" },
-{ pos: 15, clube: "Mirassol", slug: "mirassol", pts: 41, pj: 35, vit: 10, e: 11, der: 14, gm: 39, gc: 48, sg: -9, ultimas: ["E", "D", "V", "V", "E"], proximo: "fluminense", status: "neutro" },
-{ pos: 16, clube: "Corinthians", slug: "corinthians", pts: 40, pj: 35, vit: 10, e: 10, der: 15, gm: 40, gc: 42, sg: -2, ultimas: ["E", "D", "V", "E", "V"], proximo: "atletico-mg", status: "neutro" },
-{ pos: 17, clube: "Internacional", slug: "internacional", pts: 38, pj: 35, vit: 9, e: 11, der: 15, gm: 39, gc: 44, sg: -5, ultimas: ["D", "V", "D", "V", "D"], proximo: "vitoria", status: "rebaixamento" },
-{ pos: 18, clube: "Grêmio", slug: "gremio", pts: 38, pj: 35, vit: 9, e: 11, der: 15, gm: 38, gc: 47, sg: -9, ultimas: ["D", "V", "V", "D", "E"], proximo: "santos", status: "rebaixamento" },
-{ pos: 19, clube: "Remo", slug: "remo", pts: 32, pj: 35, vit: 7, e: 11, der: 17, gm: 39, gc: 57, sg: -18, ultimas: ["E", "D", "V", "D", "V"], proximo: "athletico-pr", status: "rebaixamento" },
-{ pos: 20, clube: "Chapecoense", slug: "chapecoense", pts: 21, pj: 35, vit: 4, e: 9, der: 22, gm: 33, gc: 72, sg: -39, ultimas: ["D", "D", "D", "D", "D"], proximo: "cruzeiro", status: "rebaixamento" }
+{ pos: 1, clube: "Flamengo", slug: "flamengo", pts: 80, pj: 36, vit: 24, e: 8, der: 4, gm: 74, gc: 31, sg: 43, ultimas: ["V", "V", "V", "V", "E"], proximo: "coritiba", status: "libertadores_fase_grupos" },
+{ pos: 2, clube: "Palmeiras", slug: "palmeiras", pts: 74, pj: 37, vit: 21, e: 11, der: 5, gm: 64, gc: 29, sg: 35, ultimas: ["V", "E", "V", "D", "D"], proximo: "coritiba", status: "libertadores_fase_grupos" },
+{ pos: 3, clube: "Cruzeiro", slug: "cruzeiro", pts: 66, pj: 36, vit: 20, e: 6, der: 10, gm: 59, gc: 50, sg: 9, ultimas: ["V", "V", "V", "V", "V"], proximo: "fluminense", status: "libertadores_fase_grupos" },
+{ pos: 4, clube: "Fluminense", slug: "fluminense", pts: 63, pj: 36, vit: 18, e: 9, der: 9, gm: 57, gc: 42, sg: 15, ultimas: ["D", "V", "V", "V", "V"], proximo: "cruzeiro", status: "libertadores_fase_grupos" },
+{ pos: 5, clube: "Athletico-PR", slug: "athletico-pr", pts: 57, pj: 36, vit: 16, e: 9, der: 11, gm: 56, gc: 47, sg: 9, ultimas: ["E", "D", "D", "D", "V"], proximo: "mirassol", status: "pre_libertadores" },
+{ pos: 6, clube: "Bahia", slug: "bahia", pts: 54, pj: 36, vit: 14, e: 12, der: 10, gm: 50, gc: 46, sg: 4, ultimas: ["E", "V", "D", "E", "D"], proximo: "botafogo", status: "sul_americana" },
+{ pos: 7, clube: "Atlético-MG", slug: "atletico-mg", pts: 52, pj: 36, vit: 14, e: 10, der: 12, gm: 45, gc: 41, sg: 4, ultimas: ["D", "D", "D", "E", "E"], proximo: "vasco", status: "sul_americana" },
+{ pos: 8, clube: "Bragantino", slug: "bragantino", pts: 50, pj: 36, vit: 14, e: 8, der: 14, gm: 46, gc: 41, sg: 5, ultimas: ["D", "V", "V", "D", "V"], proximo: "internacional", status: "sul_americana" },
+{ pos: 9, clube: "Santos", slug: "santos", pts: 50, pj: 36, vit: 13, e: 11, der: 12, gm: 51, gc: 51, sg: 0, ultimas: ["E", "E", "D", "V", "D"], proximo: "vitoria", status: "sul_americana" },
+{ pos: 10, clube: "Vasco da Gama", slug: "vasco", pts: 47, pj: 36, vit: 13, e: 8, der: 15, gm: 47, gc: 52, sg: -5, ultimas: ["D", "V", "V", "V", "D"], proximo: "atletico-mg", status: "sul_americana" },
+{ pos: 11, clube: "São Paulo", slug: "sao-paulo", pts: 45, pj: 36, vit: 12, e: 9, der: 15, gm: 40, gc: 41, sg: -1, ultimas: ["E", "D", "E", "D", "E"], proximo: "remo", status: "sul_americana" },
+{ pos: 12, clube: "Botafogo", slug: "botafogo", pts: 43, pj: 36, vit: 11, e: 10, der: 15, gm: 47, gc: 58, sg: -11, ultimas: ["D", "D", "V", "D", "E"], proximo: "bahia", status: "neutro" },
+{ pos: 13, clube: "Coritiba", slug: "coritiba", pts: 45, pj: 36, vit: 12, e: 9, der: 15, gm: 41, gc: 52, sg: -11, ultimas: ["D", "V", "D", "D", "V"], proximo: "flamengo", status: "neutro" },
+{ pos: 14, clube: "Vitória", slug: "vitoria", pts: 44, pj: 36, vit: 12, e: 8, der: 16, gm: 42, gc: 54, sg: -12, ultimas: ["E", "D", "D", "V", "V"], proximo: "santos", status: "neutro" },
+{ pos: 15, clube: "Mirassol", slug: "mirassol", pts: 41, pj: 36, vit: 10, e: 11, der: 15, gm: 39, gc: 49, sg: -10, ultimas: ["D", "V", "V", "E", "D"], proximo: "athletico-pr", status: "neutro" },
+{ pos: 16, clube: "Corinthians", slug: "corinthians", pts: 41, pj: 36, vit: 10, e: 11, der: 15, gm: 41, gc: 43, sg: -2, ultimas: ["D", "V", "E", "V", "E"], proximo: "gremio", status: "neutro" },
+{ pos: 17, clube: "Internacional", slug: "internacional", pts: 38, pj: 36, vit: 9, e: 11, der: 16, gm: 41, gc: 49, sg: -8, ultimas: ["V", "D", "V", "D", "D"], proximo: "bragantino", status: "rebaixamento" },
+{ pos: 18, clube: "Grêmio", slug: "gremio", pts: 41, pj: 36, vit: 10, e: 11, der: 15, gm: 40, gc: 47, sg: -7, ultimas: ["V", "V", "D", "E", "V"], proximo: "corinthians", status: "rebaixamento" },
+{ pos: 19, clube: "Remo", slug: "remo", pts: 32, pj: 36, vit: 7, e: 11, der: 18, gm: 41, gc: 61, sg: -20, ultimas: ["D", "V", "D", "V", "D"], proximo: "sao-paulo", status: "rebaixamento" },
+{ pos: 20, clube: "Chapecoense", slug: "chapecoense", pts: 24, pj: 37, vit: 5, e: 9, der: 23, gm: 37, gc: 74, sg: -37, ultimas: ["D", "D", "D", "D", "V"], proximo: "flamengo", status: "rebaixamento" }
 ];
 
 
 // ===== ZONAS (fonte única de cores e textos: tabela, filtros e legenda) =====
 const legendaQualificacaoRebaixamento = {
-  // campeao:                  { label: "1º: Campeão",                cor: "#FFD700" },
+  campeao:                  { label: "1º: Campeão",                cor: "#FFD700" },
   libertadores_fase_grupos: { label: "1º - 4º: Libertadores (G4)", cor: "#234bc5" },
   pre_libertadores:         { label: "5º - 6º: Pré-Libertadores",  cor: "#447eff" },
   sul_americana:            { label: "7º - 11º: Sul-Americana",    cor: "#358856" },
@@ -145,16 +145,16 @@ const legendaQualificacaoRebaixamento = {
 };
 
 // Clubes já rebaixados matematicamente (mostram "R" na tabela e na legenda)
-// const clubesCampeao = [""]; // quando for campeão matemático: ["flamengo"]
+const clubesCampeao = ["flamengo"]; 
 const clubesLiberta    = ["flamengo", "palmeiras"];   // possíveis na 4ª colocação:  "cruzeiro", "fluminense" , "athletico-pr" "bahia"
 //const clubesPreLiberta = ["athletico-pr", "bahia"];                possíveis candidatos: "atletico-mg" "santos" "bragantino" "vasco"
 //const clubesSula       = ["atletico-mg", "santos", "bragantino", "vasco", "sao-paulo"];  possíveis candidatos:  "botafogo" "coritiba"
 //const clubesNeutro     = ["botafogo", "coritiba", "vitoria", "mirassol", "corinthians"];  possível candidato: "internacional"
-const clubesRebaixados = ["chapecoense"]; // possiveis rebaidos "remo" "internacional" "gremio"  "coritiba"  "vitoria" "corinthians"  "mirassol" "botafogo"
+const clubesRebaixados = ["chapecoense", "remo"]; // possiveis rebaidos  "internacional" "gremio"  "coritiba"  "vitoria" "corinthians"  "mirassol" "botafogo"
 
 // Sigla, nome e cores de cada zona (a ordem define quem tem prioridade)
 const zonasSiglas = [
-  // { lista: clubesCampeao, sigla: "👑", nome: "Campeão", cor: "#FFD700", texto: "#FFD700" },
+  { lista: clubesCampeao, sigla: "👑", nome: "Campeão", cor: "#FFD700", texto: "#FFD700" },
   { lista: clubesLiberta,    sigla: "Lib",    nome: "Libertadores",     cor: "#234bc5", texto: "#9db8ff" },
   // { lista: clubesPreLiberta, sigla: "PreLib", nome: "Pré Libertadores", cor: "#447eff", texto: "#b3caff" },
   // { lista: clubesSula,       sigla: "Sula",   nome: "Sulamericana",     cor: "#358856", texto: "#86dca7" },
@@ -164,7 +164,7 @@ const zonasSiglas = [
 
 // Define a zona pela POSIÇÃO atual (o simulador reordena a tabela)
 function statusPorPosicao(pos) {
-  // if (pos <=1) return "campeao";
+  if (pos <=1) return "campeao";
   if (pos <= 4) return "libertadores_fase_grupos";
   if (pos <= 6) return "pre_libertadores";
   if (pos <= 11) return "sul_americana";
@@ -177,7 +177,7 @@ let filtroClassificacao = "todos";
 let ultimosDadosClassificacao = dadosClassificacao;
 
 const filtrosClassificacao = [
-  // {id: "campeao", label: "👑" , faixa: "1º"},
+  {id: "campeao", label: "👑" , faixa: "1º"},
   { id: "libertadores_fase_grupos", label: "Libertadores - G4", faixa: "1º ao 4º" },
   { id: "pre_libertadores",         label: "Pré-Libertadores",  faixa: "5º e 6º" },
   { id: "sul_americana",            label: "Sul-Americana",     faixa: "7º ao 11º" },
@@ -357,9 +357,9 @@ const itens = Object.values(legendaQualificacaoRebaixamento).map(l => `
 </div>`).join("");
 
 
-// const itemCampeao = clubesCampeao.length
-//   ? `<div class="flex items-center gap-2"><span class="font-extrabold text-[#FFD700]">👑</span><span>- Campeão</span></div>`
-//   : "";
+const itemCampeao = clubesCampeao.length
+  ? `<div class="flex items-center gap-2"><span class="font-extrabold text-[#FFD700]">👑</span><span>- Campeão</span></div>`
+  : "";
 
 const itemLiberta = clubesLiberta.length
   ? `<div class="flex items-center gap-2"><span class="font-extrabold text-[#9db8ff]">Lib</span><span>- Libertadores</span></div>`
@@ -383,29 +383,17 @@ const itemRebaixado = clubesRebaixados.length
 
 const legendaHTML = `
 <div id="legenda-classificacao" class="mt-6 p-4 bg-navy-900 border border-navy-800 rounded-xl flex flex-wrap gap-4 text-xs font-medium justify-between items-center text-slate-300">
-// ${itens}${itemLiberta}${itemRebaixado}
+${itens}${itemCampeao}${itemLiberta}${itemRebaixado}
 </div>
 `;
 
-// ${itemCampeao}${itemPreLiberta}${itemSula}${itemNeutro}
+// ${itemPreLiberta}${itemSula}${itemNeutro}
 
 containerTabela.insertAdjacentHTML('afterend', legendaHTML);
 }
 
 // ===== DICIONÁRIO DE PRÓXIMOS CONFRONTOS POR RODADA =====
 const proximosJogosPorRodada = {
-36: {
-"palmeiras": "flamengo", "flamengo": "palmeiras",
-"bahia": "coritiba", "coritiba": "bahia",
-"chapecoense": "cruzeiro", "cruzeiro": "chapecoense",
-"athletico-pr": "remo", "remo": "athletico-pr",
-"fluminense": "mirassol", "mirassol": "fluminense",
-"bragantino": "vasco", "vasco": "bragantino",
-"internacional": "vitoria", "vitoria": "internacional",
-"botafogo": "sao-paulo", "sao-paulo": "botafogo",
-"santos": "gremio", "gremio": "santos",
-"atletico-mg": "corinthians", "corinthians": "atletico-mg"
-},
 37: {
 "chapecoense": "palmeiras", "palmeiras": "chapecoense",
 "sao-paulo": "remo", "remo": "sao-paulo",
@@ -449,21 +437,6 @@ renderizarTabelaClassificacao(tabelaAtual);
 
 // ===== CALENDÁRIO COMPLETO DAS RODADAS =====
 const calendarioRodadas = [
-{
-rodada: 36,
-jogos: [
-{ id: "r36_j1", mandante: "palmeiras", visitante: "flamengo", data: "Sábado, 21/11", hora: "16:30", estadio: "Nubank Parque" },
-{ id: "r36_j2", mandante: "bahia", visitante: "coritiba", data: "Sábado, 21/11", hora: "17:30", estadio: "Arena Fonte Nova" },
-{ id: "r36_j3", mandante: "chapecoense", visitante: "cruzeiro", data: "Sábado, 21/11", hora: "21:00", estadio: "Arena Condá" },
-{ id: "r36_j4", mandante: "athletico-pr", visitante: "remo", data: "Domingo, 22/11", hora: "16:00", estadio: "Arena da Baixada" },
-{ id: "r36_j5", mandante: "fluminense", visitante: "mirassol", data: "Domingo, 22/11", hora: "18:30", estadio: "Maracanã" },
-{ id: "r36_j6", mandante: "bragantino", visitante: "vasco", data: "Domingo, 22/11", hora: "19:30", estadio: "Cícero Souza Marques" },
-{ id: "r36_j7", mandante: "internacional", visitante: "vitoria", data: "Segunda-feira, 23/11", hora: "19:30", estadio: "Beira-Rio" },
-{ id: "r36_j8", mandante: "botafogo", visitante: "sao-paulo", data: "Segunda-feira, 23/11", hora: "20:00", estadio: "Nilton Santos" },
-{ id: "r36_j9", mandante: "santos", visitante: "gremio", data: "Segunda-feira, 23/11", hora: "21:00", estadio: "Morumbi" },
-{ id: "r36_j10", mandante: "atletico-mg", visitante: "corinthians", data: "Quarta-feira, 25/11", hora: "20:00", estadio: "Arena MRV" }
-]
-},
 {
 rodada: 37,
 jogos: [
