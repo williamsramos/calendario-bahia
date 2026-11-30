@@ -112,7 +112,7 @@ const listaAtualizadaDeGames = [
   { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "34ª Rodada", date: "05/11", team1: "cruzeiro", team2: "bahia", stadium: "Minerão", time: "21:30", score: "3x2" },
   { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "35ª Rodada", date: "18/11", team1: "gremio", team2: "bahia", stadium: "Arena do Grêmio", time: "21:30", score: "0x0" },
   { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "36ª Rodada", date: "21/11", team1: "bahia", team2: "coritiba", stadium: "Arena Fonte Nova", time: "17:30", score: "0x1" },
-  { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "37ª Rodada", date: "28/11", team1: "botafogo", team2: "bahia", stadium: "Nilton Santos", time: "21:00", score: "x" },
+  { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "37ª Rodada", date: "28/11", team1: "botafogo", team2: "bahia", stadium: "Nilton Santos", time: "21:00", score: "1x2" },
   { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "38ª Rodada", date: "02/12", team1: "bahia", team2: "atletico-mg", stadium: "Arena Fonte Nova", time: "21:30", score: "x" },
 
   // MASCULINO — LIBERTADORES
