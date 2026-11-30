@@ -1242,15 +1242,16 @@ function initBuscaJogos() {
 const rodadaInteresse = {
   rodada: "37-38",
   jogos: [
-    { id: "r37_j1", mandante: "vitoria", visitante: "santos", data: "Sabado, 29/11", hora: "16:00", estadio: "Barradão" },
-    { id: "r37_j2", mandante: "atletico-mg", visitante: "vasco", data: "Sabado, 29/11", hora: "19:30", estadio: "Arena MRV" },
-    { id: "r37_j3", mandante: "mirassol", visitante: "athletico-pr", data: "Domingo, 29/11", hora: "18:30:", estadio: "Maião" },
-    { id: "r37_j4", mandante: "fluminense", visitante: "cruzeiro", data: "Domingo, 27/11", hora: "20:00", estadio: "Maracanã" },
     { id: "r38_j1", mandante: "cruzeiro", visitante: "internacional", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Minerão" },
     { id: "r38_j2", mandante: "athletico-pr", visitante: "sao-paulo", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Arena da Baixada" },
     { id: "r38_j2", mandante: "vasco", visitante: "vitoria", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "São Januário" },
     { id: "r38_j3", mandante: "bragantino", visitante: "fluminense", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Cicero Sousa de Marques" },
     { id: "r38_j4", mandante: "santos", visitante: "botafogo", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Vila Belmiro" },
+    { id: "r38_j5", mandante: "palmeiras", visitante: "coritiba", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Nubank Parque" },
+    { id: "r38_j6", mandante: "gremio", visitante: "mirassol", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Arena do gremio" },
+    { id: "r38_j7", mandante: "remo", visitante: "corinthians", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Mangueirão" },
+    { id: "r38_j8", mandante: "Flamengo", visitante: "chapecoense ", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Maracana" },
+    
   ]
 };
 
