@@ -4,135 +4,134 @@ Utilitários Globais — Compartilhados entre páginas
 
 // ===== TOAST NOTIFICATIONS =====
 function initToastContainer() {
-if (!document.getElementById('toastContainer')) {
-const container = document.createElement('div');
-container.id = 'toastContainer';
-container.className = 'toast-container';
-document.body.appendChild(container);
-}
+  if (!document.getElementById('toastContainer')) {
+    const container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
 }
 
 function showToast(message, type = 'success', duration = 3000) {
-initToastContainer();
-const container = document.getElementById('toastContainer');
+  initToastContainer();
+  const container = document.getElementById('toastContainer');
 
-const toast = document.createElement('div');
-toast.className = `toast ${type}`;
-toast.textContent = message;
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
 
-container.appendChild(toast);
+  container.appendChild(toast);
 
-if (duration > 0) {
-setTimeout(() => {
-toast.style.animation = 'slideInRight 0.3s ease reverse';
-setTimeout(() => toast.remove(), 300);
-}, duration);
-}
+  if (duration > 0) {
+    setTimeout(() => {
+      toast.style.animation = 'slideInRight 0.3s ease reverse';
+      setTimeout(() => toast.remove(), 300);
+    }, duration);
+  }
 }
 
 // ===== TAILWIND CONFIG (Centralizado - EC Bahia) =====
 function initTailwindConfig() {
-if (!window.tailwindInitialized) {
-if (typeof tailwind !== 'undefined') {
-tailwind.config = {
-theme: {
-extend: {
-colors: {
-navy: {
-950: '#030B18',
-900: '#071329',
-800: '#0E1F3F',
-700: '#152C56',
-600: '#1D3B70'
-},
-azul: { DEFAULT: '#00468C', 600: '#003366', 400: '#0056F3' },
-vermelho: { DEFAULT: '#E31C22', 600: '#B31217', 400: '#FF3B3B' },
-branco: { DEFAULT: '#FFFFFF', 100: '#F1F5F9', 200: '#E2E8F0' },
-ouro: { DEFAULT: '#FFD700', 600: '#CCAC00', 400: '#FFE033' },
-blaugrana: { DEFAULT: '#00468C', 600: '#003366' },
-garnet: { DEFAULT: '#E31C22', 600: '#B31217', 400: '#FF3B3B' },
-gold: { DEFAULT: '#FFD700', 600: '#CCAC00' }
-},
-fontFamily: {
-display: ['Oswald', 'sans-serif'],
-body: ['Inter', 'sans-serif'],
-mono: ['JetBrains Mono', 'monospace'],
-},
-}
-}
-};
-}
-window.tailwindInitialized = true;
-}
+  if (!window.tailwindInitialized) {
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                950: '#030B18',
+                900: '#071329',
+                800: '#0E1F3F',
+                700: '#152C56',
+                600: '#1D3B70'
+              },
+              azul: { DEFAULT: '#00468C', 600: '#003366', 400: '#0056F3' },
+              vermelho: { DEFAULT: '#E31C22', 600: '#B31217', 400: '#FF3B3B' },
+              branco: { DEFAULT: '#FFFFFF', 100: '#F1F5F9', 200: '#E2E8F0' },
+              ouro: { DEFAULT: '#FFD700', 600: '#CCAC00', 400: '#FFE033' },
+              blaugrana: { DEFAULT: '#00468C', 600: '#003366' },
+              garnet: { DEFAULT: '#E31C22', 600: '#B31217', 400: '#FF3B3B' },
+              gold: { DEFAULT: '#FFD700', 600: '#CCAC00' }
+            },
+            fontFamily: {
+              display: ['Oswald', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          }
+        }
+      };
+    }
+    window.tailwindInitialized = true;
+  }
 }
 
 // ===== ARMAZENAMENTO LOCAL =====
 const LocalStorage = {
-set(key, value) {
-try {
-localStorage.setItem(key, JSON.stringify(value));
-return true;
-} catch (error) {
-console.error('Erro ao salvar dados:', error);
-return false;
-}
-},
+  set(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      console.error('Erro ao salvar dados:', error);
+      return false;
+    }
+  },
 
-get(key, defaultValue = null) {
-try {
-const item = localStorage.getItem(key);
-return item ? JSON.parse(item) : defaultValue;
-} catch (error) {
-console.error('Erro ao carregar dados:', error);
-return defaultValue;
-}
-},
+  get(key, defaultValue = null) {
+    try {
+      const item = localStorage.getItem(key);
+      return item ? JSON.parse(item) : defaultValue;
+    } catch (error) {
+      console.error('Erro ao carregar dados:', error);
+      return defaultValue;
+    }
+  },
 
-remove(key) {
-try {
-localStorage.removeItem(key);
-return true;
-} catch (error) {
-console.error('Erro ao remover dados:', error);
-return false;
-}
-},
+  remove(key) {
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch (error) {
+      console.error('Erro ao remover dados:', error);
+      return false;
+    }
+  },
 
-clear() {
-try {
-localStorage.clear();
-return true;
-} catch (error) {
-console.error('Erro ao limpar dados:', error);
-return false;
-}
-}
+  clear() {
+    try {
+      localStorage.clear();
+      return true;
+    } catch (error) {
+      console.error('Erro ao limpar dados:', error);
+      return false;
+    }
+  }
 };
 
 // 📊 Matriz com os dados atualizados da classificação da Serie A - 2026
 const dadosClassificacao = [
-{ pos: 1, clube: "Flamengo", slug: "flamengo", pts: 80, pj: 36, vit: 24, e: 8, der: 4, gm: 74, gc: 31, sg: 43, ultimas: ["V", "V", "V", "V", "E"], proximo: "coritiba", status: "libertadores_fase_grupos" },
-{ pos: 2, clube: "Palmeiras", slug: "palmeiras", pts: 74, pj: 37, vit: 21, e: 11, der: 5, gm: 64, gc: 29, sg: 35, ultimas: ["V", "E", "V", "D", "D"], proximo: "coritiba", status: "libertadores_fase_grupos" },
-{ pos: 3, clube: "Cruzeiro", slug: "cruzeiro", pts: 66, pj: 36, vit: 20, e: 6, der: 10, gm: 59, gc: 50, sg: 9, ultimas: ["V", "V", "V", "V", "V"], proximo: "fluminense", status: "libertadores_fase_grupos" },
-{ pos: 4, clube: "Fluminense", slug: "fluminense", pts: 63, pj: 36, vit: 18, e: 9, der: 9, gm: 57, gc: 42, sg: 15, ultimas: ["D", "V", "V", "V", "V"], proximo: "cruzeiro", status: "libertadores_fase_grupos" },
-{ pos: 5, clube: "Athletico-PR", slug: "athletico-pr", pts: 57, pj: 36, vit: 16, e: 9, der: 11, gm: 56, gc: 47, sg: 9, ultimas: ["E", "D", "D", "D", "V"], proximo: "mirassol", status: "pre_libertadores" },
-{ pos: 6, clube: "Bahia", slug: "bahia", pts: 54, pj: 36, vit: 14, e: 12, der: 10, gm: 50, gc: 46, sg: 4, ultimas: ["E", "V", "D", "E", "D"], proximo: "botafogo", status: "sul_americana" },
-{ pos: 7, clube: "Atlético-MG", slug: "atletico-mg", pts: 52, pj: 36, vit: 14, e: 10, der: 12, gm: 45, gc: 41, sg: 4, ultimas: ["D", "D", "D", "E", "E"], proximo: "vasco", status: "sul_americana" },
-{ pos: 8, clube: "Bragantino", slug: "bragantino", pts: 50, pj: 36, vit: 14, e: 8, der: 14, gm: 46, gc: 41, sg: 5, ultimas: ["D", "V", "V", "D", "V"], proximo: "internacional", status: "sul_americana" },
-{ pos: 9, clube: "Santos", slug: "santos", pts: 50, pj: 36, vit: 13, e: 11, der: 12, gm: 51, gc: 51, sg: 0, ultimas: ["E", "E", "D", "V", "D"], proximo: "vitoria", status: "sul_americana" },
-{ pos: 10, clube: "Vasco da Gama", slug: "vasco", pts: 47, pj: 36, vit: 13, e: 8, der: 15, gm: 47, gc: 52, sg: -5, ultimas: ["D", "V", "V", "V", "D"], proximo: "atletico-mg", status: "sul_americana" },
-{ pos: 11, clube: "São Paulo", slug: "sao-paulo", pts: 45, pj: 36, vit: 12, e: 9, der: 15, gm: 40, gc: 41, sg: -1, ultimas: ["E", "D", "E", "D", "E"], proximo: "remo", status: "sul_americana" },
-{ pos: 12, clube: "Botafogo", slug: "botafogo", pts: 43, pj: 36, vit: 11, e: 10, der: 15, gm: 47, gc: 58, sg: -11, ultimas: ["D", "D", "V", "D", "E"], proximo: "bahia", status: "neutro" },
-{ pos: 13, clube: "Coritiba", slug: "coritiba", pts: 45, pj: 36, vit: 12, e: 9, der: 15, gm: 41, gc: 52, sg: -11, ultimas: ["D", "V", "D", "D", "V"], proximo: "flamengo", status: "neutro" },
-{ pos: 14, clube: "Vitória", slug: "vitoria", pts: 44, pj: 36, vit: 12, e: 8, der: 16, gm: 42, gc: 54, sg: -12, ultimas: ["E", "D", "D", "V", "V"], proximo: "santos", status: "neutro" },
-{ pos: 15, clube: "Mirassol", slug: "mirassol", pts: 41, pj: 36, vit: 10, e: 11, der: 15, gm: 39, gc: 49, sg: -10, ultimas: ["D", "V", "V", "E", "D"], proximo: "athletico-pr", status: "neutro" },
-{ pos: 16, clube: "Corinthians", slug: "corinthians", pts: 41, pj: 36, vit: 10, e: 11, der: 15, gm: 41, gc: 43, sg: -2, ultimas: ["D", "V", "E", "V", "E"], proximo: "gremio", status: "neutro" },
-{ pos: 17, clube: "Internacional", slug: "internacional", pts: 38, pj: 36, vit: 9, e: 11, der: 16, gm: 41, gc: 49, sg: -8, ultimas: ["V", "D", "V", "D", "D"], proximo: "bragantino", status: "rebaixamento" },
-{ pos: 18, clube: "Grêmio", slug: "gremio", pts: 41, pj: 36, vit: 10, e: 11, der: 15, gm: 40, gc: 47, sg: -7, ultimas: ["V", "V", "D", "E", "V"], proximo: "corinthians", status: "rebaixamento" },
-{ pos: 19, clube: "Remo", slug: "remo", pts: 32, pj: 36, vit: 7, e: 11, der: 18, gm: 41, gc: 61, sg: -20, ultimas: ["D", "V", "D", "V", "D"], proximo: "sao-paulo", status: "rebaixamento" },
-{ pos: 20, clube: "Chapecoense", slug: "chapecoense", pts: 24, pj: 37, vit: 5, e: 9, der: 23, gm: 37, gc: 74, sg: -37, ultimas: ["D", "D", "D", "D", "V"], proximo: "flamengo", status: "rebaixamento" }
+  { pos: 1, clube: "Flamengo", slug: "flamengo", pts: 81, pj: 37, vit: 24, e: 9, der: 4, gm: 76, gc: 33, sg: 43, ultimas: ["V", "V", "V", "E", "E"], proximo: "chapecoense", status: ["campeao", "libertadores_fase_grupos"] },
+  { pos: 2, clube: "Palmeiras", slug: "palmeiras", pts: 74, pj: 37, vit: 21, e: 11, der: 5, gm: 64, gc: 29, sg: 35, ultimas: ["V", "E", "V", "D", "D"], proximo: "coritiba", status: "libertadores_fase_grupos" },
+  { pos: 3, clube: "Cruzeiro", slug: "cruzeiro", pts: 69, pj: 37, vit: 21, e: 6, der: 10, gm: 60, gc: 50, sg: 10, ultimas: ["V", "V", "V", "V", "V"], proximo: "internacional", status: "libertadores_fase_grupos" },
+  { pos: 4, clube: "Fluminense", slug: "fluminense", pts: 63, pj: 37, vit: 18, e: 9, der: 10, gm: 57, gc: 43, sg: 14, ultimas: ["V", "V", "V", "V", "D"], proximo: "bragantino", status: "libertadores_fase_grupos" },
+  { pos: 5, clube: "Athletico-PR", slug: "athletico-pr", pts: 57, pj: 37, vit: 16, e: 9, der: 12, gm: 56, gc: 50, sg: 6, ultimas: ["D", "D", "D", "V", "D"], proximo: "sao-paulo", status: "pre_libertadores" },
+  { pos: 6, clube: "Bahia", slug: "bahia", pts: 57, pj: 37, vit: 15, e: 12, der: 10, gm: 52, gc: 47, sg: 5, ultimas: ["V", "D", "E", "D", "V"], proximo: "atletico-mg", status: "sul_americana" },
+  { pos: 7, clube: "Santos", slug: "santos", pts: 53, pj: 37, vit: 14, e: 11, der: 12, gm: 54, gc: 53, sg: 1, ultimas: ["E", "D", "V", "D", "V"], proximo: "botafogo", status: "sul_americana" },
+  { pos: 8, clube: "Atlético-MG", slug: "atletico-mg", pts: 52, pj: 37, vit: 14, e: 10, der: 13, gm: 45, gc: 43, sg: 2, ultimas: ["D", "D", "E", "E", "D"], proximo: "bahia", status: "sul_americana" },
+  { pos: 9, clube: "Bragantino", slug: "bragantino", pts: 50, pj: 37, vit: 14, e: 8, der: 15, gm: 46, gc: 42, sg: 4, ultimas: ["V", "V", "D", "V", "D"], proximo: "fluminense", status: "sul_americana" },
+  { pos: 10, clube: "Vasco da Gama", slug: "vasco", pts: 50, pj: 37, vit: 14, e: 8, der: 15, gm: 49, gc: 52, sg: -3, ultimas: ["V", "V", "V", "D", "V"], proximo: "vitoria", status: "sul_americana" },
+  { pos: 11, clube: "São Paulo", slug: "sao-paulo", pts: 48, pj: 37, vit: 13, e: 9, der: 15, gm: 43, gc: 42, sg: 1, ultimas: ["D", "E", "D", "E", "V"], proximo: "athletico-pr", status: "sul_americana" },
+  { pos: 12, clube: "Coritiba", slug: "coritiba", pts: 46, pj: 37, vit: 12, e: 10, der: 15, gm: 43, gc: 54, sg: -11, ultimas: ["V", "D", "D", "V", "E"], proximo: "palmeiras", status: "neutro" },
+  { pos: 13, clube: "Vitória", slug: "vitoria", pts: 44, pj: 37, vit: 12, e: 8, der: 17, gm: 44, gc: 57, sg: -13, ultimas: ["D", "D", "V", "V", "D"], proximo: "vasco", status: "neutro" },
+  { pos: 14, clube: "Corinthians", slug: "corinthians", pts: 44, pj: 37, vit: 11, e: 11, der: 15, gm: 44, gc: 44, sg: 0, ultimas: ["V", "E", "V", "E", "V"], proximo: "remo", status: "neutro" },
+  { pos: 15, clube: "Mirassol", slug: "mirassol", pts: 44, pj: 37, vit: 11, e: 11, der: 15, gm: 42, gc: 49, sg: -7, ultimas: ["V", "V", "E", "D", "V"], proximo: "gremio", status: "neutro" },
+  { pos: 16, clube: "Botafogo", slug: "botafogo", pts: 43, pj: 37, vit: 11, e: 10, der: 16, gm: 48, gc: 60, sg: -12, ultimas: ["D", "V", "D", "E", "D"], proximo: "santos", status: "neutro" },
+  { pos: 17, clube: "Internacional", slug: "internacional", pts: 41, pj: 37, vit: 10, e: 11, der: 16, gm: 42, gc: 49, sg: -7, ultimas: ["D", "V", "D", "D", "V"], proximo: "cruzeiro", status: "rebaixamento" },
+  { pos: 18, clube: "Grêmio", slug: "gremio", pts: 41, pj: 37, vit: 10, e: 11, der: 16, gm: 41, gc: 50, sg: -9, ultimas: ["V", "D", "E", "V", "D"], proximo: "mirassol", status: "rebaixamento" },
+  { pos: 19, clube: "Remo", slug: "remo", pts: 32, pj: 37, vit: 7, e: 11, der: 19, gm: 42, gc: 64, sg: -22, ultimas: ["V", "D", "V", "D", "D"], proximo: "corinthians", status: "rebaixamento" },
+  { pos: 20, clube: "Chapecoense", slug: "chapecoense", pts: 24, pj: 37, vit: 5, e: 9, der: 23, gm: 37, gc: 74, sg: -37, ultimas: ["D", "D", "D", "D", "V"], proximo: "flamengo", status: "rebaixamento" }
 ];
-
 
 // ===== ZONAS (fonte única de cores e textos: tabela, filtros e legenda) =====
 const legendaQualificacaoRebaixamento = {
@@ -145,26 +144,22 @@ const legendaQualificacaoRebaixamento = {
 };
 
 // Clubes já rebaixados matematicamente (mostram "R" na tabela e na legenda)
-const clubesCampeao = ["flamengo"]; 
-const clubesLiberta    = ["flamengo", "palmeiras"];   // possíveis na 4ª colocação:  "cruzeiro", "fluminense" , "athletico-pr" "bahia"
-//const clubesPreLiberta = ["athletico-pr", "bahia"];                possíveis candidatos: "atletico-mg" "santos" "bragantino" "vasco"
-//const clubesSula       = ["atletico-mg", "santos", "bragantino", "vasco", "sao-paulo"];  possíveis candidatos:  "botafogo" "coritiba"
-//const clubesNeutro     = ["botafogo", "coritiba", "vitoria", "mirassol", "corinthians"];  possível candidato: "internacional"
-const clubesRebaixados = ["chapecoense", "remo"]; // possiveis rebaidos  "internacional" "gremio"  "coritiba"  "vitoria" "corinthians"  "mirassol" "botafogo"
+const clubesCampeao = ["flamengo"];
+const clubesLiberta    = ["flamengo", "palmeiras", "cruzeiro", "fluminense"];
+const clubesPreLiberta = ["athletico-pr", "bahia"];
+const clubesRebaixados = ["chapecoense", "remo"];
 
 // Sigla, nome e cores de cada zona (a ordem define quem tem prioridade)
 const zonasSiglas = [
   { lista: clubesCampeao, sigla: "👑", nome: "Campeão", cor: "#FFD700", texto: "#FFD700" },
   { lista: clubesLiberta,    sigla: "Lib",    nome: "Libertadores",     cor: "#234bc5", texto: "#9db8ff" },
-  // { lista: clubesPreLiberta, sigla: "PreLib", nome: "Pré Libertadores", cor: "#447eff", texto: "#b3caff" },
-  // { lista: clubesSula,       sigla: "Sula",   nome: "Sulamericana",     cor: "#358856", texto: "#86dca7" },
-  // { lista: clubesNeutro,     sigla: "Neu",    nome: "Neutro",           cor: "#64748b", texto: "#cbd5e1" },
+  { lista: clubesPreLiberta, sigla: "PreLib", nome: "Pré Libertadores", cor: "#447eff", texto: "#b3caff" },
   { lista: clubesRebaixados, sigla: "R",      nome: "Rebaixado",        cor: "#d93829", texto: "#ff6b5e" },
 ];
 
 // Define a zona pela POSIÇÃO atual (o simulador reordena a tabela)
 function statusPorPosicao(pos) {
-  if (pos <=1) return "campeao";
+  if (pos <= 1) return "campeao";
   if (pos <= 4) return "libertadores_fase_grupos";
   if (pos <= 6) return "pre_libertadores";
   if (pos <= 11) return "sul_americana";
@@ -172,12 +167,26 @@ function statusPorPosicao(pos) {
   return "rebaixamento";
 }
 
+function temStatus(time, statusAlvo) {
+  if (Array.isArray(time.status)) {
+    return time.status.includes(statusAlvo);
+  }
+  return time.status === statusAlvo;
+}
+
+// Todos que vão para a Libertadores (fase de grupos ou pré)
+const timesLibertadores = dadosClassificacao.filter(
+  (time) =>
+    temStatus(time, "libertadores_fase_grupos") ||
+    temStatus(time, "pre_libertadores")
+);
+
 // ===== FILTROS POR ZONA =====
 let filtroClassificacao = "todos";
 let ultimosDadosClassificacao = dadosClassificacao;
 
 const filtrosClassificacao = [
-  {id: "campeao", label: "👑" , faixa: "1º"},
+  { id: "campeao", label: "👑", faixa: "1º" },
   { id: "libertadores_fase_grupos", label: "Libertadores - G4", faixa: "1º ao 4º" },
   { id: "pre_libertadores",         label: "Pré-Libertadores",  faixa: "5º e 6º" },
   { id: "sul_americana",            label: "Sul-Americana",     faixa: "7º ao 11º" },
@@ -187,130 +196,135 @@ const filtrosClassificacao = [
 ];
 
 function renderizarFiltros() {
-const container = document.getElementById("filtros-classificacao");
-if (!container) return;
+  const container = document.getElementById("filtros-classificacao");
+  if (!container) return;
 
-container.innerHTML = filtrosClassificacao.map(f => {
-const ativo = f.id === filtroClassificacao;
-const zona = legendaQualificacaoRebaixamento[f.id];
-const base = "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition ";
-const tema = f.id === "todos"
-? "bg-navy-950 text-white border border-gold/40 hover:border-gold "
-: "bg-slate-200 text-navy-950 hover:bg-white ";
-const anel = ativo ? "ring-2 ring-gold ring-offset-2 ring-offset-navy-950" : "";
-const dot = zona ? `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${zona.cor}" aria-hidden="true"></span>` : "";
-const faixa = f.faixa ? `<span class="opacity-60 text-[11px]">${f.faixa}</span>` : "";
-return `<button type="button" data-filtro="${f.id}" aria-pressed="${ativo}" class="${base}${tema}${anel}">${dot}<span>${f.label}</span>${faixa}</button>`;
-}).join("");
+  container.innerHTML = filtrosClassificacao.map(f => {
+    const ativo = f.id === filtroClassificacao;
+    const zona = legendaQualificacaoRebaixamento[f.id];
+    const base = "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition ";
+    const tema = f.id === "todos"
+      ? "bg-navy-950 text-white border border-gold/40 hover:border-gold "
+      : "bg-slate-200 text-navy-950 hover:bg-white ";
+    const anel = ativo ? "ring-2 ring-gold ring-offset-2 ring-offset-navy-950" : "";
+    const dot = zona ? `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${zona.cor}" aria-hidden="true"></span>` : "";
+    const faixa = f.faixa ? `<span class="opacity-60 text-[11px]">${f.faixa}</span>` : "";
+    return `<button type="button" data-filtro="${f.id}" aria-pressed="${ativo}" class="${base}${tema}${anel}">${dot}<span>${f.label}</span>${faixa}</button>`;
+  }).join("");
 
-container.querySelectorAll("button").forEach(btn => {
-btn.addEventListener("click", () => {
-filtroClassificacao = btn.dataset.filtro;
-renderizarFiltros();
-renderizarTabelaClassificacao(ultimosDadosClassificacao);
-});
-});
+  container.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filtroClassificacao = btn.dataset.filtro;
+      renderizarFiltros();
+      renderizarTabelaClassificacao(ultimosDadosClassificacao);
+    });
+  });
 }
 
 // 📊 Mapeamento dos escudos dos times
 const teamLogos = {
-"bahia": "img/bahia.png",
-"vitoria": "img/vitoria.png",
-"flamengo": "img/flamengo.png",
-"palmeiras": "img/palmeiras.png",
-"corinthians": "img/corinthians.png",
-"sao-paulo": "img/sao-paulo.jpg",
-"gremio": "img/gremio.png",
-"internacional": "img/internacional.png",
-"atletico-mg": "img/atletico-mg.png",
-"cruzeiro": "img/cruzeiro.svg",
-"botafogo": "img/botafogo.png",
-"fluminense": "img/fluminense.png",
-"athletico-pr": "img/athletico-pr.png",
-"santos": "img/santos.png",
-"bragantino": "img/bragantino.png",
-"vasco": "img/vasco.png",
-"coritiba": "img/coritiba.png",
-"chapecoense": "img/chapecoense.png",
-"remo": "img/remo.png",
-"mirassol": "img/mirassol.png",
-"o-higgins": "img/o-higgins.png",
-"montevideo-city": "img/montevideo-city.png",
-"novorizontino" : "img/novorizontino.png",
-"criciuma": "img/criciuma.png",
-"atletico-go": "img/atletico-go.png",
-"fortaleza": "img/fortaleza.svg",
-"vila-nova": "img/vila-nova.svg",
-
+  "bahia": "img/bahia.png",
+  "vitoria": "img/vitoria.png",
+  "flamengo": "img/flamengo.png",
+  "palmeiras": "img/palmeiras.png",
+  "corinthians": "img/corinthians.png",
+  "sao-paulo": "img/sao-paulo.jpg",
+  "gremio": "img/gremio.png",
+  "internacional": "img/internacional.png",
+  "atletico-mg": "img/atletico-mg.png",
+  "cruzeiro": "img/cruzeiro.svg",
+  "botafogo": "img/botafogo.png",
+  "fluminense": "img/fluminense.png",
+  "athletico-pr": "img/athletico-pr.png",
+  "santos": "img/santos.png",
+  "bragantino": "img/bragantino.png",
+  "vasco": "img/vasco.png",
+  "coritiba": "img/coritiba.png",
+  "chapecoense": "img/chapecoense.png",
+  "remo": "img/remo.png",
+  "mirassol": "img/mirassol.png",
+  "o-higgins": "img/o-higgins.png",
+  "montevideo-city": "img/montevideo-city.png",
+  "novorizontino": "img/novorizontino.png",
+  "criciuma": "img/criciuma.png",
+  "atletico-go": "img/atletico-go.png",
+  "fortaleza": "img/fortaleza.svg",
+  "vila-nova": "img/vila-nova.svg",
 };
 
 function getTeam(slug) {
-const name = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-const logo = teamLogos[slug] || 'img/default.png';
+  const name = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  const logo = teamLogos[slug] || 'img/default.png';
 
-return { name, logo };
+  return { name, logo };
 }
 
 function renderizarTabelaClassificacao(dados = dadosClassificacao) {
-const tbody = document.getElementById("tabela-corpo");
-if (!tbody) return;
+  const tbody = document.getElementById("tabela-corpo");
+  if (!tbody) return;
 
-ultimosDadosClassificacao = dados;
-tbody.innerHTML = "";
+  ultimosDadosClassificacao = dados;
+  tbody.innerHTML = "";
 
-const visiveis = filtroClassificacao === "todos"
-? dados
-: dados.filter(i => statusPorPosicao(i.pos) === filtroClassificacao);
+  const visiveis = filtroClassificacao === "todos"
+    ? dados
+    : dados.filter(i => {
+        const zonaAtual = statusPorPosicao(i.pos);
+        if (filtroClassificacao === "libertadores_fase_grupos") {
+          return zonaAtual === "libertadores_fase_grupos" || zonaAtual === "campeao";
+        }
+        return zonaAtual === filtroClassificacao;
+      });
 
-visiveis.forEach((item) => {
-const isbahia = item.slug === "bahia";
-const teamData = getTeam(item.slug);
-const proximoData = getTeam(item.proximo || "");
+  visiveis.forEach((item) => {
+    const isbahia = item.slug === "bahia";
+    const teamData = getTeam(item.slug);
+    const proximoData = getTeam(item.proximo || "");
 
-// Zona de classificação calculada pela posição atual
-const status = statusPorPosicao(item.pos);
-const cor = status ? legendaQualificacaoRebaixamento[status].cor : null;
+    const status = statusPorPosicao(item.pos);
+    const cor = status ? legendaQualificacaoRebaixamento[status].cor : null;
 
-let posBadgeClass = "font-mono px-2 py-0.5 rounded text-xs font-bold ";
-let posBadgeStyle = "";
-let trClasses = "hover:bg-navy-800/50 transition-colors ";
+    let posBadgeClass = "font-mono px-2 py-0.5 rounded text-xs font-bold ";
+    let posBadgeStyle = "";
+    let trClasses = "hover:bg-navy-800/50 transition-colors ";
 
-if (cor) {
-posBadgeClass += "text-white border";
-posBadgeStyle = `background:${cor}55; border-color:${cor};`;
-if (status === "rebaixamento") trClasses += "bg-rose-950/20 ";
-} else {
-posBadgeClass += "text-slate-400 bg-navy-800/40";
-}
+    if (cor) {
+      posBadgeClass += "text-white border";
+      posBadgeStyle = `background:${cor}55; border-color:${cor};`;
+      if (status === "rebaixamento") trClasses += "bg-rose-950/20 ";
+    } else {
+      posBadgeClass += "text-slate-400 bg-navy-800/40";
+    }
 
-if (isbahia) {
-trClasses = "bg-gradient-to-r from-azul-600/40 via-navy-800 to-vermelho-600/30 font-bold text-white border-l-4 border-gold shadow-lg shadow-blue-900/40 scale-[1.01] transition-transform";
-posBadgeClass = "bg-gold text-navy-950 font-black px-2 py-0.5 rounded text-xs border border-gold shadow";
-posBadgeStyle = "";
-}
+    if (isbahia) {
+      trClasses = "bg-gradient-to-r from-azul-600/40 via-navy-800 to-vermelho-600/30 font-bold text-white border-l-4 border-gold shadow-lg shadow-blue-900/40 scale-[1.01] transition-transform";
+      posBadgeClass = "bg-gold text-navy-950 font-black px-2 py-0.5 rounded text-xs border border-gold shadow";
+      posBadgeStyle = "";
+    }
 
-const ultimosHTML = (item.ultimas || []).map(resultado => {
-if (resultado === 'V') {
-return `<span class="w-5 h-5 inline-flex items-center justify-center bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full text-[10px] font-extrabold">V</span>`;
-} else if (resultado === 'E') {
-return `<span class="w-5 h-5 inline-flex items-center justify-center bg-slate-500/20 text-slate-300 border border-slate-500/40 rounded-full text-[10px] font-extrabold">E</span>`;
-} else {
-return `<span class="w-5 h-5 inline-flex items-center justify-center bg-rose-500/20 text-rose-400 border border-rose-500/40 rounded-full text-[10px] font-extrabold">D</span>`;
-}
-}).join(' ');
+    const ultimosHTML = (item.ultimas || []).map(resultado => {
+      if (resultado === 'V') {
+        return `<span class="w-5 h-5 inline-flex items-center justify-center bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full text-[10px] font-extrabold">V</span>`;
+      } else if (resultado === 'E') {
+        return `<span class="w-5 h-5 inline-flex items-center justify-center bg-slate-500/20 text-slate-300 border border-slate-500/40 rounded-full text-[10px] font-extrabold">E</span>`;
+      } else {
+        return `<span class="w-5 h-5 inline-flex items-center justify-center bg-rose-500/20 text-rose-400 border border-rose-500/40 rounded-full text-[10px] font-extrabold">D</span>`;
+      }
+    }).join(' ');
 
-let sgClass = "font-mono ";
-if (item.sg > 0) sgClass += isbahia ? "text-emerald-300 font-bold" : "text-emerald-400 font-medium";
-else if (item.sg < 0) sgClass += "text-rose-400 font-medium";
-else sgClass += "text-slate-400";
+    let sgClass = "font-mono ";
+    if (item.sg > 0) sgClass += isbahia ? "text-emerald-300 font-bold" : "text-emerald-400 font-medium";
+    else if (item.sg < 0) sgClass += "text-rose-400 font-medium";
+    else sgClass += "text-slate-400";
 
-const tr = document.createElement("tr");
-tr.className = trClasses.trim();
+    const tr = document.createElement("tr");
+    tr.className = trClasses.trim();
 
 tr.innerHTML = `
 <td class="py-3 px-4"><span class="${posBadgeClass}" style="${posBadgeStyle}">${item.pos}º</span></td>
 <td class="py-3 px-4 flex items-center gap-2.5 font-medium text-slate-200">
 ${clubesLiberta.includes(item.slug) ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border border-[#234bc5] bg-[#234bc5]/20 text-[#9db8ff]" title="Libertadores">LIB</span>' : ''}
+ ${clubesPreLiberta.includes(item.slug) ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border border-[#447eff] bg-[#447eff]/20 text-[#b3caff]" title="Libertadores">PreLIB</span>' : ''}
 
 ${clubesRebaixados.includes(item.slug) ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border border-[#d93829] bg-[#d93829]/20 text-[#ff6b5e]" title="Rebaixado">R</span>' : ''}
 <img src="${teamData.logo}" alt="Escudo do ${item.clube}" class="w-6 h-6 object-contain shrink-0 drop-shadow" onerror="this.onerror=null; this.src='img/default.png';">
@@ -340,7 +354,7 @@ tbody.appendChild(tr);
 });
 }
 
-// ${clubesPreLiberta.includes(item.slug) ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border border-[#447eff] bg-[#447eff]/20 text-[#b3caff]" title="Libertadores">PreLIB</span>' : ''}
+
 // ${clubesSula.includes(item.slug) ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border border-[#358856] bg-[#358856]/20 text-[#86dca7]" title="Libertadores">SULA</span>' : ''}
 // ${clubesNeutro.includes(item.slug) ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border border-[#64748b] bg-[#64748b]/20 text-[#cbd5e1]" title="Libertadores">NEU</span>' : ''}
 
@@ -365,9 +379,9 @@ const itemLiberta = clubesLiberta.length
   ? `<div class="flex items-center gap-2"><span class="font-extrabold text-[#9db8ff]">Lib</span><span>- Libertadores</span></div>`
   : "";
 
-// const itemPreLiberta = clubesPreLiberta.length
-//   ? `<div class="flex items-center gap-2"><span class="font-extrabold text-[#b3caff]">PreLib</span><span>- Pré Libertadores</span></div>`
-//   : "";
+const itemPreLiberta = clubesPreLiberta.length
+  ? `<div class="flex items-center gap-2"><span class="font-extrabold text-[#b3caff]">PreLib</span><span>- Pré Libertadores</span></div>`
+  : "";
 
 // const itemSula = clubesSula.length
 //   ? `<div class="flex items-center gap-2"><span class="font-extrabold text-[#86dca7]">Sula</span><span>- Sulamericana</span></div>`
@@ -383,245 +397,209 @@ const itemRebaixado = clubesRebaixados.length
 
 const legendaHTML = `
 <div id="legenda-classificacao" class="mt-6 p-4 bg-navy-900 border border-navy-800 rounded-xl flex flex-wrap gap-4 text-xs font-medium justify-between items-center text-slate-300">
-${itens}${itemCampeao}${itemLiberta}${itemRebaixado}
+${itens}${itemCampeao}${itemLiberta}${itemPreLiberta}${itemRebaixado}
 </div>
 `;
 
-// ${itemPreLiberta}${itemSula}${itemNeutro}
+// ${itemSula}${itemNeutro}
 
 containerTabela.insertAdjacentHTML('afterend', legendaHTML);
 }
 
 // ===== DICIONÁRIO DE PRÓXIMOS CONFRONTOS POR RODADA =====
 const proximosJogosPorRodada = {
-37: {
-"chapecoense": "palmeiras", "palmeiras": "chapecoense",
-"sao-paulo": "remo", "remo": "sao-paulo",
-"fluminense": "cruzeiro", "cruzeiro": "fluminense",
-"botafogo": "bahia", "bahia": "botafogo",
-"vitoria": "santos", "santos": "vitoria",
-"coritiba": "flamengo", "flamengo": "coritiba",
-"internacional": "bragantino", "bragantino": "internacional",
-"mirassol": "athletico-pr", "athletico-pr": "mirassol",
-"corinthians": "gremio", "gremio": "corinthians",
-"atletico-mg": "vasco", "vasco": "atletico-mg"
-},
-
-38: {
-"remo": "corinthians", "corinthians": "remo",
-"bahia": "atletico-mg", "atletico-mg": "bahia",
-"athletico-pr": "sao-paulo", "sao-paulo": "athletico-pr",
-"gremio": "mirassol", "mirassol": "gremio",
-"cruzeiro": "internacional", "internacional": "cruzeiro",
-"bragantino": "fluminense", "fluminense": "bragantino",
-"palmeiras": "coritiba", "coritiba": "palmeiras",
-"santos": "botafogo", "botafogo": "santos",
-"vasco": "vitoria", "vitoria": "vasco",
-"flamengo": "chapecoense", "chapecoense": "flamengo"
-}
+  38: {
+    "remo": "corinthians", "corinthians": "remo",
+    "bahia": "atletico-mg", "atletico-mg": "bahia",
+    "athletico-pr": "sao-paulo", "sao-paulo": "athletico-pr",
+    "gremio": "mirassol", "mirassol": "gremio",
+    "cruzeiro": "internacional", "internacional": "cruzeiro",
+    "bragantino": "fluminense", "fluminense": "bragantino",
+    "palmeiras": "coritiba", "coritiba": "palmeiras",
+    "santos": "botafogo", "botafogo": "santos",
+    "vasco": "vitoria", "vitoria": "vasco",
+    "flamengo": "chapecoense", "chapecoense": "flamengo"
+  }
 };
 
 function atualizarRodadaTabela(numeroRodada) {
-const mapaConfrontos = proximosJogosPorRodada[numeroRodada];
-if (!mapaConfrontos) return;
+  const mapaConfrontos = proximosJogosPorRodada[numeroRodada];
+  if (!mapaConfrontos) return;
 
-dadosClassificacao.forEach(item => {
-if (mapaConfrontos[item.slug]) {
-item.proximo = mapaConfrontos[item.slug];
-}
-});
+  dadosClassificacao.forEach(item => {
+    if (mapaConfrontos[item.slug]) {
+      item.proximo = mapaConfrontos[item.slug];
+    }
+  });
 
-const tabelaAtual = LocalStorage.get("tabela_classificacao", dadosClassificacao);
-renderizarTabelaClassificacao(tabelaAtual);
+  const tabelaAtual = LocalStorage.get("tabela_classificacao", dadosClassificacao);
+  renderizarTabelaClassificacao(tabelaAtual);
 }
 
 // ===== CALENDÁRIO COMPLETO DAS RODADAS =====
 const calendarioRodadas = [
-{
-rodada: 37,
-jogos: [
-{ id: "r37_j1", mandante: "chapecoense", visitante: "palmeiras", data: "Terça-feira, 24/11", hora: "18:00", estadio: "Arena Condá" },
-{ id: "r37_j2", mandante: "sao-paulo", visitante: "remo", data: "Quinta-feira, 26/11", hora: "20:00", estadio: "Morumbi" },
-{ id: "r37_j3", mandante: "fluminense", visitante: "cruzeiro", data: "Sexta-feira, 27/11", hora: "20:00", estadio: "Maracanã" },
-{ id: "r37_j4", mandante: "botafogo", visitante: "bahia", data: "Sábado, 28/11", hora: "21:00", estadio: "Engenhão" },
-{ id: "r37_j5", mandante: "vitoria", visitante: "santos", data: "Domingo, 29/11", hora: "16:00", estadio: "Barradão" },
-{ id: "r37_j6", mandante: "coritiba", visitante: "flamengo", data: "Domingo, 29/11", hora: "16:00", estadio: "Couto Pereira" },
-{ id: "r37_j7", mandante: "internacional", visitante: "bragantino", data: "Domingo, 29/11", hora: "18:30", estadio: "Beira-Rio" },
-{ id: "r37_j8", mandante: "mirassol", visitante: "athletico-pr", data: "Domingo, 29/11", hora: "18:30", estadio: "Campos Maia" },
-{ id: "r37_j9", mandante: "corinthians", visitante: "gremio", data: "Domingo, 29/11", hora: "18:30", estadio: "Neo Química Arena" },
-{ id: "r37_j10", mandante: "atletico-mg", visitante: "vasco", data: "Domingo, 29/11", hora: "19:30", estadio: "Arena MRV" }
-]
-},
-{
-rodada: 38,
-jogos: [
-{ id: "r38_j1", mandante: "remo", visitante: "corinthians", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Mangueirão" },
-{ id: "r38_j2", mandante: "bahia", visitante: "atletico-mg", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Arena Fonte Nova" },
-{ id: "r38_j3", mandante: "athletico-pr", visitante: "sao-paulo", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Arena da Baixada" },
-{ id: "r38_j4", mandante: "gremio", visitante: "mirassol", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Arena do Grêmio" },
-{ id: "r38_j5", mandante: "cruzeiro", visitante: "internacional", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Mineirão" },
-{ id: "r38_j6", mandante: "bragantino", visitante: "fluminense", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Cícero de Souza Marques" },
-{ id: "r38_j7", mandante: "palmeiras", visitante: "coritiba", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Nubank Parque" },
-{ id: "r38_j8", mandante: "santos", visitante: "botafogo", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Vila Belmiro" },
-{ id: "r38_j9", mandante: "vasco", visitante: "vitoria", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "São Januário" },
-{ id: "r38_j10", mandante: "flamengo", visitante: "chapecoense", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Maracanã" }
-]
-}
+  {
+    rodada: 38,
+    jogos: [
+      { id: "r38_j1", mandante: "remo", visitante: "corinthians", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Mangueirão" },
+      { id: "r38_j2", mandante: "bahia", visitante: "atletico-mg", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Arena Fonte Nova" },
+      { id: "r38_j3", mandante: "athletico-pr", visitante: "sao-paulo", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Arena da Baixada" },
+      { id: "r38_j4", mandante: "gremio", visitante: "mirassol", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Arena do Grêmio" },
+      { id: "r38_j5", mandante: "cruzeiro", visitante: "internacional", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Mineirão" },
+      { id: "r38_j6", mandante: "bragantino", visitante: "fluminense", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Cícero de Souza Marques" },
+      { id: "r38_j7", mandante: "palmeiras", visitante: "coritiba", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Nubank Parque" },
+      { id: "r38_j8", mandante: "santos", visitante: "botafogo", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Vila Belmiro" },
+      { id: "r38_j9", mandante: "vasco", visitante: "vitoria", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "São Januário" },
+      { id: "r38_j10", mandante: "flamengo", visitante: "chapecoense", data: "Quarta-feira, 02/12", hora: "21:30", estadio: "Maracanã" }
+    ]
+  }
 ];
 
 // ===== SIMULADOR DE CLASSIFICAÇÃO =====
 function recalcularClassificacaoComPlacares(jogosAgendados) {
-// Clona a estrutura base para acumular os pontos simulados
-const tabelaProcessada = dadosClassificacao.map(time => ({ ...time }));
+  const tabelaProcessada = dadosClassificacao.map(time => ({ ...time }));
 
-// Processa todos os jogos gravados com placar
-jogosAgendados.forEach(rodadaObj => {
-(rodadaObj.jogos || []).forEach(jogo => {
-if (
-jogo.golsMandante !== undefined && jogo.golsMandante !== null && jogo.golsMandante !== "" &&
-jogo.golsVisitante !== undefined && jogo.golsVisitante !== null && jogo.golsVisitante !== ""
-) {
-const gM = parseInt(jogo.golsMandante, 10);
-const gV = parseInt(jogo.golsVisitante, 10);
+  jogosAgendados.forEach(rodadaObj => {
+    (rodadaObj.jogos || []).forEach(jogo => {
+      if (
+        jogo.golsMandante !== undefined && jogo.golsMandante !== null && jogo.golsMandante !== "" &&
+        jogo.golsVisitante !== undefined && jogo.golsVisitante !== null && jogo.golsVisitante !== ""
+      ) {
+        const gM = parseInt(jogo.golsMandante, 10);
+        const gV = parseInt(jogo.golsVisitante, 10);
 
-const mandante = tabelaProcessada.find(t => t.slug === jogo.mandante);
-const visitante = tabelaProcessada.find(t => t.slug === jogo.visitante);
+        const mandante = tabelaProcessada.find(t => t.slug === jogo.mandante);
+        const visitante = tabelaProcessada.find(t => t.slug === jogo.visitante);
 
-if (mandante && visitante) {
-mandante.pj += 1;
-visitante.pj += 1;
+        if (mandante && visitante) {
+          mandante.pj += 1;
+          visitante.pj += 1;
 
-mandante.gm += gM;
-mandante.gc += gV;
-visitante.gm += gV;
-visitante.gc += gM;
+          mandante.gm += gM;
+          mandante.gc += gV;
+          visitante.gm += gV;
+          visitante.gc += gM;
 
-if (gM > gV) {
-mandante.pts += 3;
-mandante.vit += 1;
-visitante.der += 1;
-} else if (gM < gV) {
-visitante.pts += 3;
-visitante.vit += 1;
-mandante.der += 1;
-} else {
-mandante.pts += 1;
-visitante.pts += 1;
-mandante.e += 1;
-visitante.e += 1;
-}
+          if (gM > gV) {
+            mandante.pts += 3;
+            mandante.vit += 1;
+            visitante.der += 1;
+          } else if (gM < gV) {
+            visitante.pts += 3;
+            visitante.vit += 1;
+            mandante.der += 1;
+          } else {
+            mandante.pts += 1;
+            visitante.pts += 1;
+            mandante.e += 1;
+            visitante.e += 1;
+          }
 
-mandante.sg = mandante.gm - mandante.gc;
-visitante.sg = visitante.gm - visitante.gc;
-}
-}
-});
-});
+          mandante.sg = mandante.gm - mandante.gc;
+          visitante.sg = visitante.gm - visitante.gc;
+        }
+      }
+    });
+  });
 
-// Reordena a tabela seguindo os critérios de desempate do Brasileirão
-tabelaProcessada.sort((a, b) => {
-if (b.pts !== a.pts) return b.pts - a.pts; // 1º Pontos
-if (b.vit !== a.vit) return b.vit - a.vit; // 2º Vitórias
-if (b.sg !== a.sg) return b.sg - a.sg; // 3º Saldo de Gols
-return b.gm - a.gm; // 4º Gols Pró
-});
+  tabelaProcessada.sort((a, b) => {
+    if (b.pts !== a.pts) return b.pts - a.pts;
+    if (b.vit !== a.vit) return b.vit - a.vit;
+    if (b.sg !== a.sg) return b.sg - a.sg;
+    return b.gm - a.gm;
+  });
 
-// Atualiza as posições (e a zona de cada clube) da tabela
-tabelaProcessada.forEach((item, idx) => {
-item.pos = idx + 1;
-item.status = statusPorPosicao(item.pos);
-});
+  tabelaProcessada.forEach((item, idx) => {
+    item.pos = idx + 1;
+    item.status = statusPorPosicao(item.pos);
+  });
 
-LocalStorage.set("tabela_classificacao", tabelaProcessada);
-renderizarTabelaClassificacao(tabelaProcessada);
+  LocalStorage.set("tabela_classificacao", tabelaProcessada);
+  renderizarTabelaClassificacao(tabelaProcessada);
 }
 
 // ===== EVENTOS E TROCA DE RODADAS =====
 function aoMudarRodadaNoCalendario(numeroRodada) {
-atualizarRodadaTabela(numeroRodada);
+  atualizarRodadaTabela(numeroRodada);
 
-if (typeof renderizarJogosDoCalendario === 'function') {
-renderizarJogosDoCalendario(numeroRodada);
-}
+  if (typeof renderizarJogosDoCalendario === 'function') {
+    renderizarJogosDoCalendario(numeroRodada);
+  }
 }
 
 /* ======================= HAMBURGER MENU ======================= */
 function toggleMobileMenu() {
-const mobileMenu = document.getElementById('mobileMenu');
-const hamburgerIcon = document.getElementById('hamburgerIcon');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const hamburgerIcon = document.getElementById('hamburgerIcon');
 
-if (mobileMenu) {
-const isHidden = mobileMenu.classList.toggle('hidden');
-mobileMenu.classList.toggle('flex', !isHidden);
+  if (mobileMenu) {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    mobileMenu.classList.toggle('flex', !isHidden);
 
-if (hamburgerIcon) {
-if (!isHidden) {
-hamburgerIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>';
-} else {
-hamburgerIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>';
-}
-}
-}
+    if (hamburgerIcon) {
+      if (!isHidden) {
+        hamburgerIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>';
+      } else {
+        hamburgerIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>';
+      }
+    }
+  }
 }
 
 function initHamburgerMenu() {
-const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
 
-if (hamburgerBtn) {
-// Remove listeners antigos criando um clone limpo do botão
-const newBtn = hamburgerBtn.cloneNode(true);
-hamburgerBtn.parentNode.replaceChild(newBtn, hamburgerBtn);
+  if (hamburgerBtn) {
+    const newBtn = hamburgerBtn.cloneNode(true);
+    hamburgerBtn.parentNode.replaceChild(newBtn, hamburgerBtn);
 
-newBtn.addEventListener('click', (e) => {
-e.preventDefault();
-toggleMobileMenu();
-});
+    newBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleMobileMenu();
+    });
+  }
 }
-}
 
-// Inicialização automática do menu ao carregar a página
 if (document.readyState === 'loading') {
-document.addEventListener('DOMContentLoaded', initHamburgerMenu);
+  document.addEventListener('DOMContentLoaded', initHamburgerMenu);
 } else {
-initHamburgerMenu();
+  initHamburgerMenu();
 }
 
 // Listener dinâmico para os campos de input de placar
 document.addEventListener('input', (event) => {
-if (event.target.classList.contains('input-placar')) {
-const jogoId = event.target.dataset.jogoId;
-const inputMandante = document.querySelector(`[data-mandante-id="${jogoId}"]`);
-const inputVisitante = document.querySelector(`[data-visitante-id="${jogoId}"]`);
+  if (event.target.classList.contains('input-placar')) {
+    const jogoId = event.target.dataset.jogoId;
+    const inputMandante = document.querySelector(`[data-mandante-id="${jogoId}"]`);
+    const inputVisitante = document.querySelector(`[data-visitante-id="${jogoId}"]`);
 
-if (!inputMandante || !inputVisitante) return;
+    if (!inputMandante || !inputVisitante) return;
 
-const jogosSalvos = LocalStorage.get("jogos_calendario", calendarioRodadas);
+    const jogosSalvos = LocalStorage.get("jogos_calendario", calendarioRodadas);
 
-// Localiza e atualiza o jogo na estrutura de rodadas
-jogosSalvos.forEach(rodadaObj => {
-const jogo = rodadaObj.jogos.find(j => j.id === jogoId);
-if (jogo) {
-jogo.golsMandante = inputMandante.value;
-jogo.golsVisitante = inputVisitante.value;
-}
-});
+    jogosSalvos.forEach(rodadaObj => {
+      const jogo = rodadaObj.jogos.find(j => j.id === jogoId);
+      if (jogo) {
+        jogo.golsMandante = inputMandante.value;
+        jogo.golsVisitante = inputVisitante.value;
+      }
+    });
 
-LocalStorage.set("jogos_calendario", jogosSalvos);
-recalcularClassificacaoComPlacares(jogosSalvos);
-showToast("Placar e classificação atualizados!", "success");
-}
+    LocalStorage.set("jogos_calendario", jogosSalvos);
+    recalcularClassificacaoComPlacares(jogosSalvos);
+    showToast("Placar e classificação atualizados!", "success");
+  }
 });
 
 // ===== INICIALIZAÇÃO ÚNICA =====
 document.addEventListener('DOMContentLoaded', () => {
-initTailwindConfig();
-initToastContainer();
+  initTailwindConfig();
+  initToastContainer();
 
-// Restaura simulação salva ou exibe dados padrão
-const jogosSalvos = LocalStorage.get("jogos_calendario", calendarioRodadas);
-recalcularClassificacaoComPlacares(jogosSalvos);
+  const jogosSalvos = LocalStorage.get("jogos_calendario", calendarioRodadas);
+  recalcularClassificacaoComPlacares(jogosSalvos);
 
-renderizarFiltros();
-renderizarLegendaClassificacao();
-initHamburgerMenu();
+  renderizarFiltros();
+  renderizarLegendaClassificacao();
+  initHamburgerMenu();
 });

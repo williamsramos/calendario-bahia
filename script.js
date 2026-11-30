@@ -1240,7 +1240,7 @@ function initBuscaJogos() {
    =========================================================== */
 
 const rodadaInteresse = {
-  rodada: "37-38",
+  rodada: "38",
   jogos: [
     { id: "r38_j1", mandante: "cruzeiro", visitante: "internacional", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Minerão" },
     { id: "r38_j2", mandante: "athletico-pr", visitante: "sao-paulo", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Arena da Baixada" },
@@ -1250,7 +1250,7 @@ const rodadaInteresse = {
     { id: "r38_j5", mandante: "palmeiras", visitante: "coritiba", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Nubank Parque" },
     { id: "r38_j6", mandante: "gremio", visitante: "mirassol", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Arena do gremio" },
     { id: "r38_j7", mandante: "remo", visitante: "corinthians", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Mangueirão" },
-    { id: "r38_j8", mandante: "Flamengo", visitante: "chapecoense ", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Maracana" },
+    { id: "r38_j8", mandante: "flamengo", visitante: "chapecoense ", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Maracana" },
     
   ]
 };
@@ -1272,11 +1272,11 @@ const CLUBES_INTERESSE = [
 // Lista exclusiva de clubes de interesse para 2027
 const CLUBES_INTERESSE_2027 = [
   "athletico-pr", "atletico-mg", "botafogo", "bragantino", "corinthians",
-  "coritiba", "cruzeiro", "flamengo", "fluminense", "gremio", "internacional", "juventude", 
-  "mirassol", "novorizontino", "palmeiras", "santos", "sao-paulo", "vasco", "vitoria"
-]; // "fortaleza, "atletico-go", "vila nova", "criciuma" - times que estão nos playofss - sobem 2 desses 
+  "coritiba", "cruzeiro", "flamengo", "fortaleza" , "fluminense", "gremio", "internacional", "juventude", 
+  "mirassol", "novorizontino", "palmeiras", "santos", "sao-paulo", "vasco",  "vila nova", "vitoria"
+]; // "gremio, inter , mirassol e botafogo " - dois desses vao cair 
 
-function obterClubesInteresse() {
+function obterClubesInteresse () {
   return interesseAno() === "2027" ? CLUBES_INTERESSE_2027 : CLUBES_INTERESSE;
 }
 
@@ -1303,7 +1303,7 @@ function carregarJogosInteresse() {
   const salvo = StorageUtils.get(CHAVE_INTERESSE, null);
   if (salvo) return salvo.map(normalizarJogoInteresse);
 
-  const antigo = StorageUtils.get("bahia_jogos_interesse_r37", null);
+  const antigo = StorageUtils.get("bahia_jogos_interesse_r38", null);
   if (!antigo) return seed;
 
   const chave = j => j.mandante + "|" + j.visitante;
