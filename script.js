@@ -113,7 +113,7 @@ const listaAtualizadaDeGames = [
   { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "35ª Rodada", date: "18/11", team1: "gremio", team2: "bahia", stadium: "Arena do Grêmio", time: "21:30", score: "0x0" },
   { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "36ª Rodada", date: "21/11", team1: "bahia", team2: "coritiba", stadium: "Arena Fonte Nova", time: "17:30", score: "0x1" },
   { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "37ª Rodada", date: "28/11", team1: "botafogo", team2: "bahia", stadium: "Nilton Santos", time: "21:00", score: "1x2" },
-  { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "38ª Rodada", date: "02/12", team1: "bahia", team2: "atletico-mg", stadium: "Arena Fonte Nova", time: "21:30", score: "x" },
+  { id: cryptoId(), category: "masculino", comp: "brasileiro", round: "38ª Rodada", date: "02/12", team1: "bahia", team2: "atletico-mg", stadium: "Arena Fonte Nova", time: "21:30", score: "2x1" },
 
   // MASCULINO — LIBERTADORES
   { id: cryptoId(), category: "masculino", comp: "libertadores", round: "2ª Fase (Ida)", date: "18/02", year: "2026", team1: "o-higgins", team2: "bahia", stadium: "El Teniente", time: "19:00", score: "1 x 0" },
@@ -140,6 +140,14 @@ const listaAtualizadaDeGames = [
   { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "7ª rodada", date: "07/02", year: "2027", team1: "bahia", team2: "galicia", stadium: "Arena Fonte Nova", time: "a definir", score: "x" },
   { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "8ª rodada", date: "14/02", year: "2027", team1: "barcelona-ba", team2: "bahia", stadium: "A definir", time: "a definir", score: "x" },
   { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "9ª rodada", date: "21/02", year: "2027", team1: "bahia", team2: "flu de feira", stadium: "Arena Fonte Nova", time: "a definir", score: "x" }
+
+  // MASCULINO — BRASILEIRÃO 27 - 1º TURNO
+
+  // MASCULINO — BRASILEIRÃO 27 - 2º TURNO
+
+  // MASCULINO — LIBERTADORES - FASE DE GRUPOS 
+
+  // MASCULINO — COPA DO BRASIL 27
 ];
  
 let games = StorageUtils.get("bahia_games", listaAtualizadaDeGames);
@@ -236,8 +244,6 @@ const teamLogos = {
   "ssafc": "img/ssa_fc.png",
   "juazeirense" : "img/juazeirense.png",
   "novorizontino" : "img/novorizontino.png",
-  "criciuma": "img/criciuma.png",
-  "atletico-go": "img/atletico-go.png",
   "fortaleza": "img/fortaleza.svg",
   "vila-nova": "img/vila-nova.svg",
   "juventude": "img/juventude.png",
@@ -279,8 +285,8 @@ const mandos = [
 ];
 
 const posicoesCompeticao = {
-  "todos": "6º",
-  "brasileiro": "6º",
+  "todos": "Fim de Temporada",
+  "brasileiro": "5º - Libertadores direto",
   "libertadores": "Caiu na 2ª Fase",
   "copas": "Caiu nas oitavas",
   "estadual": "Campeão",
@@ -1271,10 +1277,10 @@ const CLUBES_INTERESSE = [
 
 // Lista exclusiva de clubes de interesse para 2027
 const CLUBES_INTERESSE_2027 = [
-  "athletico-pr", "atletico-mg", "botafogo", "bragantino", "corinthians",
-  "coritiba", "cruzeiro", "flamengo", "fortaleza" , "fluminense", "gremio", "internacional", "juventude", 
+  "athletico-pr", "atletico-mg",  "bragantino", "corinthians",
+  "coritiba", "cruzeiro", "flamengo", "fortaleza" , "fluminense", "gremio",  "juventude", 
   "mirassol", "novorizontino", "palmeiras", "santos", "sao-paulo", "vasco",  "vila nova", "vitoria"
-]; // "gremio, inter , mirassol e botafogo " - dois desses vao cair 
+]; 
 
 function obterClubesInteresse () {
   return interesseAno() === "2027" ? CLUBES_INTERESSE_2027 : CLUBES_INTERESSE;
