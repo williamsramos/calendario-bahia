@@ -124,66 +124,23 @@ const listaAtualizadaDeGames = [
   { id: cryptoId(), category: "masculino", comp: "copadobrasil", round: "5ª Fase (Volta)", date: "13/05", year: "2026", team1: "remo", team2: "bahia", stadium: "Mangueirão", time: "21:30", score: "2 x 1" },
 
   // MASCULINO — BAIANO
-  { id: cryptoId(), category: "masculino", comp: "baiano", round: "Final", date: "07/03", year: "2026", team1: "bahia", team2: "vitoria", stadium: "Arena Fonte Nova", time: "17:00", score: "2 x 1" },
-
-   // ==========================================
-  // JOGOS DA TEMPORADA 2027
-  // ==========================================
- 
-  // MASCULINO — BAIANO
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "1ª rodada", date: "10/01", year: "2027", team1: "bahia", team2: "ssafc", stadium: "Arena Fonte Nova", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "2ª rodada", date: "13/01", year: "2027", team1: "jacuipense", team2: "bahia", stadium: "A definir", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "3ª rodada", date: "17/01", year: "2027", team1: "jequie", team2: "bahia", stadium: "A definir", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "4ª rodada", date: "20/01", year: "2027", team1: "bahia", team2: "juazeirense", stadium: "Arena Fonte Nova", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "5ª rodada", date: "24/01", year: "2027", team1: "bahia", team2: "vitoria", stadium: "Arena Fonte Nova", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "6ª rodada", date: "31/01", year: "2027", team1: "porto", team2: "bahia", stadium: "A definir", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "7ª rodada", date: "07/02", year: "2027", team1: "bahia", team2: "galicia", stadium: "Arena Fonte Nova", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "8ª rodada", date: "14/02", year: "2027", team1: "barcelona-ba", team2: "bahia", stadium: "A definir", time: "a definir", score: "x" },
-  { id: cryptoId(), category: "masculino", comp: "baiano 27", round: "9ª rodada", date: "21/02", year: "2027", team1: "bahia", team2: "flu de feira", stadium: "Arena Fonte Nova", time: "a definir", score: "x" }
-
-  // MASCULINO — BRASILEIRÃO 27 - 1º TURNO
-
-  // MASCULINO — BRASILEIRÃO 27 - 2º TURNO
-
-  // MASCULINO — LIBERTADORES - FASE DE GRUPOS 
-
-  // MASCULINO — COPA DO BRASIL 27
+  { id: cryptoId(), category: "masculino", comp: "baiano", round: "Final", date: "07/03", year: "2026", team1: "bahia", team2: "vitoria", stadium: "Arena Fonte Nova", time: "17:00", score: "2 x 1" }
 ];
- 
+
 let games = StorageUtils.get("bahia_games", listaAtualizadaDeGames);
- 
-// Jogos da temporada 2027 que estão no código mas ainda não existem no
-// localStorage do usuário (evita que dados salvos "escondam" os jogos novos).
-(function mergeJogos2027() {
-  const semSufixo = c => String(c || "").replace(/ 27$/, "");
-  games.forEach(g => {
-    if (g.year === "2027" && (g.category || "masculino") === "masculino" && g.comp && !/ 27$/.test(g.comp)) {
-      g.comp = g.comp + " 27";
-    }
-  });
-  const chave = g => [g.category || "masculino", semSufixo(g.comp), g.round, g.date, g.year || "2026"].join("|");
-  const existentes = new Set(games.map(chave));
-  const novos = listaAtualizadaDeGames.filter(g => g.year === "2027" && !existentes.has(chave(g)));
-  games = games.concat(novos);
-  StorageUtils.set("bahia_games", games);
-})();
- 
+
 /* ===========================================================
    AJUSTES DE JOGOS JÁ SALVOS NO NAVEGADOR
-   O site guarda os jogos no localStorage de cada aparelho, e essa cópia tem
-   prioridade sobre o código. Quando você corrigir data/hora/estádio de um jogo
-   no código, adicione um ajuste aqui (com um "id" novo e único): ele é aplicado
-   UMA vez em cada aparelho e depois deixa você editar o jogo normalmente.
    =========================================================== */
 const AJUSTES_JOGOS = [
   { id: "2026-brasileiro-35-hora-2130", comp: "brasileiro", round: "35ª Rodada", year: "2026", set: { time: "21:30" } },
   { id: "2026-brasileiro-36-hora-1730", comp: "brasileiro", round: "36ª Rodada", year: "2026", set: { time: "17:30" } },
 ];
- 
+
 (function aplicarAjustesJogos() {
   const aplicados = StorageUtils.get("bahia_ajustes_aplicados", []) || [];
   let mudou = false;
- 
+
   AJUSTES_JOGOS.forEach(a => {
     if (aplicados.includes(a.id)) return;
     games.forEach(g => {
@@ -195,23 +152,23 @@ const AJUSTES_JOGOS = [
     });
     aplicados.push(a.id);
   });
- 
+
   if (mudou) StorageUtils.set("bahia_games", games);
   StorageUtils.set("bahia_ajustes_aplicados", aplicados);
 })();
- 
+
 let editingGameId = null;
 let activeCategory = "masculino";
 let activeSeason = "2026";
- 
+
 function saveGames() {
   StorageUtils.set("bahia_games", games);
 }
- 
+
 /* ===========================================================
    3. MAPEAMENTO DE ESCUDOS E EQUIPES
    =========================================================== */
- 
+
 const teamLogos = {
   "bahia": "img/bahia.png",
   "vitoria": "img/vitoria.png",
@@ -239,16 +196,16 @@ const teamLogos = {
   "barcelona-ba": "img/barcelona-ba.png",
   "jacuipense": "img/jacuipense.png",
   "flu de feira": "img/flu-de-feira.png",
-  "galicia": "img/galicia.png", 
+  "galicia": "img/galicia.png",
   "jequie": "img/jequie.png",
   "ssafc": "img/ssa_fc.png",
-  "juazeirense" : "img/juazeirense.png",
-  "novorizontino" : "img/novorizontino.png",
+  "juazeirense": "img/juazeirense.png",
+  "novorizontino": "img/novorizontino.png",
   "fortaleza": "img/fortaleza.svg",
   "vila-nova": "img/vila-nova.svg",
   "juventude": "img/juventude.png",
 };
- 
+
 function getTeam(slug) {
   if (!slug) return { name: "Desconhecido", logo: "img/default.png" };
   const name = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -261,21 +218,12 @@ function getTeam(slug) {
    =========================================================== */
 
 const COMPS_MASCULINO = [
-  { id: "todos",       label: "Todos" },
-  { id: "brasileiro",  label: "Brasileiro Série A" },
+  { id: "todos", label: "Todos" },
+  { id: "brasileiro", label: "Brasileiro Série A" },
   { id: "libertadores", label: "Libertadores" },
-  { id: "copas",       label: "Copas", match: ["copadobrasil", "copadonordeste"] },
-  { id: "estadual",    label: "Baiano", match: ["baiano"] },
-  { id: "amistoso",    label: "Amistosos" },
-];
-
-const COMPS_MASCULINO_2027 = [
-  { id: "todos",        label: "Todos" },
-  { id: "brasileiro 27",   label: "Brasileiro Série A 27", match: [ "brasileiro 27"] },
-  { id: "libertadores 27", label: "Libertadores 27",       match: [ "libertadores 27"] },
-  { id: "copas 27",        label: "Copas",                 match: [ "copadobrasil 27",  "copadonordeste 27"] },
-  { id: "estadual 27",     label: "Baiano",                match: [ "baiano 27"] },
-  { id: "amistoso 27",     label: "Amistosos",             match: [ "amistoso 27"] },
+  { id: "copas", label: "Copas", match: ["copadobrasil", "copadonordeste"] },
+  { id: "estadual", label: "Baiano", match: ["baiano"] },
+  { id: "amistoso", label: "Amistosos" },
 ];
 
 const mandos = [
@@ -293,43 +241,23 @@ const posicoesCompeticao = {
   "amistoso": "-"
 };
 
-/* Resumo de FIM DA TEMPORADA 2026 (aparece no lugar do "Próximo Jogo" quando
-   todos os jogos de 2026 já tiverem placar).
-   - posicao: deixe "" para usar a posição do Brasileiro em posicoesCompeticao.
-   - vaga: escreva o resultado exato quando estiver confirmado, por exemplo:
-       "Libertadores 2027 — fase de grupos"
-       "Libertadores 2027 — fase pre-Libertadores"
-       "Sul-Americana 2027"
-       "Sem vaga em competição continental"
-       "Rebaixado para a Série B"
-     Se deixar "", o app sugere pelo regulamento base (G-4 grupos, 5º preliminar),
-     mas isso pode mudar conforme as finais continentais e a Copa do Brasil. */
 const fimTemporada2026 = {
-  posicao: "",
-  vaga: ""
-};
-
-const posicoesCompeticao2027 = {
-  "todos": "-",
-  "brasileiro 27": "-",
-  "libertadores 27": "-",
-  "copas 27": "-",
-  "estadual 27": "-",
-  "amistoso 27": "-"
+  posicao: "5º",
+  vaga: "Libertadores fase de grupos"
 };
 
 function getActiveComps() {
-  if (activeCategory === "feminino") return COMPS_FEMININO;
-  return activeSeason === "2027" ? COMPS_MASCULINO_2027 : COMPS_MASCULINO;
+  if (activeCategory === "feminino" && typeof COMPS_FEMININO !== "undefined") return COMPS_FEMININO;
+  if (activeSeason === "2027" && activeCategory === "masculino" && typeof COMPS_MASCULINO_2027 !== "undefined") {
+    return COMPS_MASCULINO_2027;
+  }
+  return COMPS_MASCULINO;
 }
 
 let activeTab = "todos";
 let activeSub = "todos";
 let activeMandoFilter = "todos";
 let searchTerm = "";
-
-// Aba da temporada 2027: "jogos" (Jogos & Agenda) ou "classificacao" (Classificação 2027)
-let activeView2027 = "jogos";
 
 /* ===========================================================
    5. FILTRAGEM DE JOGOS
@@ -346,7 +274,11 @@ function gamesForTab(tabId) {
     if (comp && comp.match) {
       list = list.filter(g => comp.match.includes(g.comp));
     } else {
-      list = list.filter(g => g.comp === tabId || (tabId === "estadual" && g.comp === "baiano"));
+      list = list.filter(g =>
+        g.comp === tabId ||
+        (tabId === "estadual" && g.comp === "baiano") ||
+        (tabId === "estadual 27" && g.comp === "baiano 27")
+      );
     }
   }
 
@@ -372,14 +304,14 @@ function renderApp() {
   const btnAdd = document.getElementById("btnAddGame");
   const btnAddMobile = document.getElementById("btnAddGameMobile");
 
+  if (typeof renderViewToggle2027 === "function") renderViewToggle2027();
+  if (typeof renderClassificacao === "function") renderClassificacao();
+
+  const emClassificacao2027 = typeof viewClassificacaoAtiva === "function" && viewClassificacaoAtiva();
   const hasSeasonGames = games.some(g => (g.year || "2026") === activeSeason);
-  const isFutureSeason = !hasSeasonGames;
+  const ocultarJogos = !hasSeasonGames || emClassificacao2027;
 
-  // Na aba "Classificação 2027" a parte de jogos fica escondida
-  const emClassificacao = viewClassificacaoAtiva();
-  const ocultarJogos = isFutureSeason || emClassificacao;
-
-  if (emptyCard) emptyCard.classList.toggle("hidden", !isFutureSeason || emClassificacao);
+  if (emptyCard) emptyCard.classList.toggle("hidden", hasSeasonGames);
   if (heroNext) heroNext.classList.toggle("hidden", ocultarJogos);
   if (dashboardSection) dashboardSection.classList.toggle("hidden", ocultarJogos);
   if (progressWrap) progressWrap.classList.toggle("hidden", ocultarJogos);
@@ -389,9 +321,6 @@ function renderApp() {
 
   if (btnAdd) btnAdd.style.display = ocultarJogos ? "none" : "";
   if (btnAddMobile) btnAddMobile.style.display = ocultarJogos ? "none" : "";
-
-  renderViewToggle2027();
-  renderClassificacao();
 
   if (ocultarJogos) {
     if (countdownInterval) clearInterval(countdownInterval);
@@ -434,7 +363,7 @@ function calcularEstatisticasAvancadas(filtroComp = 'todos') {
     golsPro: 0,
     golsContra: 0,
     saldoGols: 0,
-    
+
     casa_jogados: 0,
     casa_vitoria: 0,
     casa_empate: 0,
@@ -443,7 +372,7 @@ function calcularEstatisticasAvancadas(filtroComp = 'todos') {
     casa_golsContra: 0,
     casa_pontos: 0,
     casa_aproveitamento: 0,
-    
+
     fora_jogados: 0,
     fora_vitoria: 0,
     fora_empate: 0,
@@ -452,15 +381,15 @@ function calcularEstatisticasAvancadas(filtroComp = 'todos') {
     fora_golsContra: 0,
     fora_pontos: 0,
     fora_aproveitamento: 0,
-    
+
     cleanSheets: 0,
     ataqueBranco: 0,
     ambasMarcam: 0,
-    
+
     ultimosJogos: [],
     maiorSequenciaVitorias: 0,
     maiorSequenciaInvencibilidade: 0,
-    
+
     mediaGolsPro: 0,
     mediaGolsContra: 0,
   };
@@ -698,7 +627,7 @@ function renderizarEstatisticasAvancadas() {
         <span class="w-2 h-2 rounded-full bg-gold"></span>
         📈 Sequências e Forma Recente
       </h3>
-      
+
       <div class="bg-navy-900/60 border border-navy-700/60 rounded-xl p-4">
         <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-3">Últimos ${stats.ultimosJogos.length} Jogos</p>
         <div class="flex justify-center gap-2">
@@ -795,8 +724,8 @@ function jogoJaDisputado(g) {
   return !!g.score && g.score.trim().toLowerCase() !== "x";
 }
 
-// Todos os jogos masculinos de 2026 já têm placar
 function temporada2026Encerrada() {
+  if (activeSeason !== "2026") return false;
   const lista = games.filter(g => (g.category || "masculino") === "masculino" && (g.year || "2026") === "2026");
   return lista.length > 0 && lista.every(jogoJaDisputado);
 }
@@ -852,13 +781,13 @@ function renderHero() {
   }
 
   const next = getNextGame();
-  if (!next) { 
-    box.innerHTML = ""; 
-    box.classList.add("hidden"); 
+  if (!next) {
+    box.innerHTML = "";
+    box.classList.add("hidden");
     if (countdownInterval) clearInterval(countdownInterval);
-    return; 
+    return;
   }
-  
+
   box.classList.remove("hidden");
   const t1 = getTeam(next.team1), t2 = getTeam(next.team2);
 
@@ -895,14 +824,21 @@ function renderHero() {
    8. DASHBOARD DE ESTATÍSTICAS BÁSICAS
    =========================================================== */
 
+function getPosicoesMap() {
+  if (activeSeason === "2027" && typeof posicoesCompeticao2027 !== "undefined") {
+    return posicoesCompeticao2027;
+  }
+  return posicoesCompeticao;
+}
+
 function computeStats(list) {
   const jogados = list.filter(g => g.score && g.score.trim().toLowerCase() !== "x");
-  
+
   let v = 0, e = 0, d = 0, gp = 0, gc = 0;
   let jogosSemSofrerGols = 0;
   let vCasa = 0, eCasa = 0, dCasa = 0, pontosCasa = 0;
   let vFora = 0, eFora = 0, dFora = 0, pontosFora = 0;
-  
+
   const resultados = [];
   let streakVitoriasAtual = 0, maxVitorias = 0;
   let streakInvencivelAtual = 0, maxInvencivel = 0;
@@ -917,7 +853,7 @@ function computeStats(list) {
       const golsBah = bahEmCasa ? s1 : s2;
       const golsAdv = bahEmCasa ? s2 : s1;
 
-      gp += golsBah; 
+      gp += golsBah;
       gc += golsAdv;
 
       if (golsAdv === 0) jogosSemSofrerGols++;
@@ -954,7 +890,8 @@ function computeStats(list) {
   const saldoGols = gp - gc;
   const mediaGolsPro = totalJogados ? (gp / totalJogados).toFixed(2) : "0.00";
   const aproveitamento = totalJogados ? Math.round((pontos / (totalJogados * 3)) * 100) : 0;
-  const posicao = (activeSeason === "2027" ? posicoesCompeticao2027 : posicoesCompeticao)[activeTab] || "-";
+  const posicoesMap = getPosicoesMap();
+  const posicao = posicoesMap[activeTab] || "-";
 
   const totalCasa = vCasa + eCasa + dCasa;
   pontosCasa = (vCasa * 3) + eCasa;
@@ -966,8 +903,8 @@ function computeStats(list) {
 
   const ultimos5 = resultados.slice(-5);
 
-  return { 
-    v, e, d, gp, gc, pontos, aproveitamento, totalJogados, posicao, 
+  return {
+    v, e, d, gp, gc, pontos, aproveitamento, totalJogados, posicao,
     saldoGols, mediaGolsPro, jogosSemSofrerGols,
     ultimos5, maxVitorias, maxInvencivel,
     pontosCasa, aproveitamentoCasa, totalCasa,
@@ -985,7 +922,7 @@ function renderFormaRecente(ultimos5) {
         if (res === "V") bgClass = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
         if (res === "E") bgClass = "bg-slate-500/20 text-slate-300 border border-slate-500/30";
         if (res === "D") bgClass = "bg-red-500/20 text-red-400 border border-red-500/30";
-        
+
         return `<span class="w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center ${bgClass}">${res}</span>`;
       }).join("")}
     </div>
@@ -1008,7 +945,7 @@ function renderDashboard() {
   const titleEl = document.getElementById("dashboardTitle");
   if (titleEl) titleEl.textContent = `Desempenho · ${compLabel}`;
 
-  const isBrasileiro = activeTab === "brasileiro" || activeTab === "brasileiro 27" || activeTab === "brasileiro_fem";
+  const isBrasileiro = activeTab === "brasileiro" || activeTab === "brasileiro_fem" || activeTab === "brasileiro 27";
 
   const saldoFormatado = s.saldoGols > 0 ? `+${s.saldoGols}` : s.saldoGols;
   const corSaldo = s.saldoGols > 0 ? "text-emerald-400" : (s.saldoGols < 0 ? "text-red-400" : "text-slate-300");
@@ -1103,8 +1040,8 @@ function renderMandoFilters() {
 
   mandoContainer.innerHTML = mandos.map(m => `
     <button onclick="setMandoFilter('${m.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
-      activeMandoFilter === m.id 
-        ? "bg-navy-800 text-gold border-gold" 
+      activeMandoFilter === m.id
+        ? "bg-navy-800 text-gold border-gold"
         : "border-navy-700/50 text-slate-400 hover:text-slate-200"
     }">
       ${m.label}
@@ -1242,7 +1179,7 @@ function initBuscaJogos() {
 }
 
 /* ===========================================================
-   8.2 JOGOS DA RODADA QUE INTERESSAM AO BAHIA
+   8.2 JOGOS DA RODADA QUE INTERESSAM AO BAHIA — TEMPORADA 2026
    =========================================================== */
 
 const rodadaInteresse = {
@@ -1250,14 +1187,13 @@ const rodadaInteresse = {
   jogos: [
     { id: "r38_j1", mandante: "cruzeiro", visitante: "internacional", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Minerão" },
     { id: "r38_j2", mandante: "athletico-pr", visitante: "sao-paulo", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Arena da Baixada" },
-    { id: "r38_j2", mandante: "vasco", visitante: "vitoria", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "São Januário" },
-    { id: "r38_j3", mandante: "bragantino", visitante: "fluminense", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Cicero Sousa de Marques" },
-    { id: "r38_j4", mandante: "santos", visitante: "botafogo", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Vila Belmiro" },
-    { id: "r38_j5", mandante: "palmeiras", visitante: "coritiba", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Nubank Parque" },
-    { id: "r38_j6", mandante: "gremio", visitante: "mirassol", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Arena do gremio" },
-    { id: "r38_j7", mandante: "remo", visitante: "corinthians", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Mangueirão" },
-    { id: "r38_j8", mandante: "flamengo", visitante: "chapecoense ", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Maracana" },
-    
+    { id: "r38_j3", mandante: "vasco", visitante: "vitoria", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "São Januário" },
+    { id: "r38_j4", mandante: "bragantino", visitante: "fluminense", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Cicero Sousa de Marques" },
+    { id: "r38_j5", mandante: "santos", visitante: "botafogo", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Vila Belmiro" },
+    { id: "r38_j6", mandante: "palmeiras", visitante: "coritiba", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Nubank Parque" },
+    { id: "r38_j7", mandante: "gremio", visitante: "mirassol", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Arena do gremio" },
+    { id: "r38_j8", mandante: "remo", visitante: "corinthians", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Mangueirão" },
+    { id: "r38_j9", mandante: "flamengo", visitante: "chapecoense", data: "Quarta-Feira, 02/12", hora: "21:30", estadio: "Maracana" },
   ]
 };
 
@@ -1274,17 +1210,6 @@ const CLUBES_INTERESSE = [
   "coritiba", "cruzeiro", "flamengo", "fluminense", "gremio", "internacional",
   "mirassol", "palmeiras", "remo", "santos", "sao-paulo", "vasco", "vitoria"
 ];
-
-// Lista exclusiva de clubes de interesse para 2027
-const CLUBES_INTERESSE_2027 = [
-  "athletico-pr", "atletico-mg",  "bragantino", "corinthians",
-  "coritiba", "cruzeiro", "flamengo", "fortaleza" , "fluminense", "gremio",  "juventude", 
-  "mirassol", "novorizontino", "palmeiras", "santos", "sao-paulo", "vasco",  "vila nova", "vitoria"
-]; 
-
-function obterClubesInteresse () {
-  return interesseAno() === "2027" ? CLUBES_INTERESSE_2027 : CLUBES_INTERESSE;
-}
 
 function normalizarJogoInteresse(j) {
   const m = (j.data || "").match(/\d{2}\/\d{2}/);
@@ -1330,44 +1255,19 @@ function carregarJogosInteresse() {
 let jogosInteresse = carregarJogosInteresse();
 let jogoInteresseEditando = null;
 
-const CHAVE_INTERESSE_2027 = "bahia_jogos_interesse_2027";
-let jogosInteresse2027 = (StorageUtils.get(CHAVE_INTERESSE_2027, []) || []).map(normalizarJogoInteresse);
-
-function interesseAno() {
-  return activeSeason === "2027" ? "2027" : "2026";
-}
-
-function listaInteresse() {
-  return interesseAno() === "2027" ? jogosInteresse2027 : jogosInteresse;
-}
-
-function definirListaInteresse(lista) {
-  if (interesseAno() === "2027") jogosInteresse2027 = lista;
-  else jogosInteresse = lista;
-}
-
 function rodadasDisponiveisInteresse() {
-  if (interesseAno() === "2027") return Array.from({ length: 38 }, (_, i) => i + 1);
   return [...new Set([...RODADAS_INTERESSE, 35, 36, 37, 38])].sort((x, y) => x - y);
 }
 
 function salvarJogosInteresse() {
-  if (interesseAno() === "2027") StorageUtils.set(CHAVE_INTERESSE_2027, jogosInteresse2027);
-  else StorageUtils.set(CHAVE_INTERESSE, jogosInteresse);
-}
-
-function proximoJogoBrasileiroDoBahia() {
-  return games
-    .filter(g => (g.category || "masculino") === "masculino" && (g.year || "2026") === "2026" && g.comp === "brasileiro")
-    .filter(g => !g.score || g.score.trim().toLowerCase() === "x")
-    .sort((a, b) => parseDate(a.date, a.year) - parseDate(b.date, b.year))[0] || null;
+  StorageUtils.set(CHAVE_INTERESSE, jogosInteresse);
 }
 
 function renderCardInteresse(j) {
   const t1 = getTeam(j.mandante), t2 = getTeam(j.visitante);
   const temPlacar = j.m !== "" && j.v !== "";
   const centro = temPlacar ? `${j.m} x ${j.v}` : (j.hora || "--:--");
-  const longa = j.date ? fmtLongDate(j.date, interesseAno()) : "";
+  const longa = j.date ? fmtLongDate(j.date, "2026") : "";
   const diaSemana = longa.split(" ")[0] || "";
   const mes = longa.split(" ").slice(1).join(" ");
   const dia = j.date ? j.date.split("/")[0] : "--";
@@ -1423,33 +1323,30 @@ function renderJogosInteresse() {
     listsWrap.appendChild(sec);
   }
 
-  // Força a exibição no mobile/Vercel sempre que estiver na categoria Masculino e sem busca ativa
-  const e2027 = interesseAno() === "2027";
-  if (searchTerm.trim() || activeCategory !== "masculino") {
+  if (searchTerm.trim() || activeCategory !== "masculino" || activeSeason !== "2026") {
     sec.classList.add("hidden");
     sec.innerHTML = "";
     return;
   }
 
-  const ano = interesseAno();
-  const outros = listaInteresse()
+  const outros = jogosInteresse
     .filter(j => j.mandante !== "bahia" && j.visitante !== "bahia")
     .sort((a, b) => {
-      const da = a.date ? parseDate(a.date, ano) : 0, db = b.date ? parseDate(b.date, ano) : 0;
+      const da = a.date ? parseDate(a.date, "2026") : 0, db = b.date ? parseDate(b.date, "2026") : 0;
       return (da - db) || String(a.hora).localeCompare(String(b.hora));
     });
 
   sec.classList.remove("hidden");
   sec.innerHTML = `
     <div class="flex items-center justify-between mb-3">
-      <h3 class="text-[11px] font-bold tracking-[0.2em] text-gold uppercase">${e2027 ? "Brasileiro 2027" : rotuloRodadas()} · jogos que interessam ao Bahia</h3>
+      <h3 class="text-[11px] font-bold tracking-[0.2em] text-gold uppercase">${rotuloRodadas()} · jogos que interessam ao Bahia</h3>
       <button onclick="abrirModalInteresse()" class="text-[11px] font-semibold text-gold hover:text-white transition-colors">+ Adicionar jogo</button>
     </div>
     ${outros.length ? outros.map(renderCardInteresse).join("") : '<p class="text-xs text-slate-500">Nenhum jogo cadastrado.</p>'}`;
 }
 
 function removerJogoInteresse(id) {
-  definirListaInteresse(listaInteresse().filter(j => j.id !== id));
+  jogosInteresse = jogosInteresse.filter(j => j.id !== id);
   salvarJogosInteresse();
   renderJogosInteresse();
 }
@@ -1458,9 +1355,8 @@ function garantirModalInteresse() {
   let ov = document.getElementById("modalInteresse");
   if (ov) return ov;
 
-  const clubesAtuais = obterClubesInteresse();
-  const opts = clubesAtuais.map(s => `<option value="${s}">${getTeam(s).name}</option>`).join("");
-  const rodadasSelect = [...new Set([...RODADAS_INTERESSE, 35, 36, 37, 38])].sort((x, y) => x - y);
+  const opts = CLUBES_INTERESSE.map(s => `<option value="${s}">${getTeam(s).name}</option>`).join("");
+  const rodadasSelect = rodadasDisponiveisInteresse();
   const optsRodada = rodadasSelect.map(r => `<option value="${r}">${r}ª Rodada</option>`).join("");
   const campo = "w-full px-3 py-2 rounded-lg bg-navy-950/60 border border-slate-700/60 text-sm text-slate-200 focus:outline-none focus:border-gold";
   const rotulo = "block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1";
@@ -1529,9 +1425,8 @@ function garantirModalInteresse() {
       v: q("iGolsV").value
     };
 
-    const lista = listaInteresse();
-    const i = lista.findIndex(x => x.id === jogoInteresseEditando);
-    if (i !== -1) lista[i] = jogo; else lista.push(jogo);
+    const i = jogosInteresse.findIndex(x => x.id === jogoInteresseEditando);
+    if (i !== -1) jogosInteresse[i] = jogo; else jogosInteresse.push(jogo);
 
     salvarJogosInteresse();
     fecharModalInteresse();
@@ -1544,29 +1439,28 @@ function garantirModalInteresse() {
 function abrirModalInteresse(id) {
   const ov = garantirModalInteresse();
   const q = sel => ov.querySelector("#" + sel);
-  
-  const clubesAtuais = obterClubesInteresse();
-  const opts = clubesAtuais.map(s => `<option value="${s}">${getTeam(s).name}</option>`).join("");
+
+  const opts = CLUBES_INTERESSE.map(s => `<option value="${s}">${getTeam(s).name}</option>`).join("");
   q("iMandante").innerHTML = opts;
   q("iVisitante").innerHTML = opts;
 
-  const j = id ? listaInteresse().find(x => x.id === id) : null;
+  const j = id ? jogosInteresse.find(x => x.id === id) : null;
   const rodadas = rodadasDisponiveisInteresse();
   jogoInteresseEditando = j ? j.id : null;
 
   q("iTitulo").textContent = j ? "Editar jogo" : "Adicionar jogo";
   q("iErro").textContent = "";
   q("iRodada").innerHTML = rodadas.map(r => `<option value="${r}">${r}ª Rodada</option>`).join("");
-  q("iRodada").value = String(j ? j.rodada : (interesseAno() === "2027" ? rodadas[0] : RODADAS_INTERESSE[RODADAS_INTERESSE.length - 1]));
-  q("iMandante").value = j ? j.mandante : clubesAtuais[0];
-  q("iVisitante").value = j ? j.visitante : clubesAtuais[1];
+  q("iRodada").value = String(j ? j.rodada : RODADAS_INTERESSE[RODADAS_INTERESSE.length - 1]);
+  q("iMandante").value = j ? j.mandante : CLUBES_INTERESSE[0];
+  q("iVisitante").value = j ? j.visitante : CLUBES_INTERESSE[1];
   q("iHora").value = j ? j.hora : "";
   q("iEstadio").value = j ? j.estadio : "";
   q("iGolsM").value = j ? j.m : "";
   q("iGolsV").value = j ? j.v : "";
   if (j && j.date) {
     const [d, m] = j.date.split("/");
-    q("iData").value = `${interesseAno()}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+    q("iData").value = `2026-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
   } else {
     q("iData").value = "";
   }
@@ -1577,316 +1471,6 @@ function abrirModalInteresse(id) {
 function fecharModalInteresse() {
   jogoInteresseEditando = null;
   const ov = document.getElementById("modalInteresse");
-  if (ov) ov.style.display = "none";
-}
-
-/* ===========================================================
-   8.3 CLASSIFICAÇÃO 2027 — aba própria
-   -----------------------------------------------------------
-   Na temporada 2027 (Masculino) aparece um seletor com duas abas:
-     "Jogos & Agenda"      → calendário normal
-     "Classificação 2027"  → tabela oficial (Baiano / Brasileiro / Libertadores)
-   A tabela NÃO aparece mais misturada com a lista de jogos.
-   Pontos, jogos e saldo são calculados sozinhos a partir de V / E / D / GP / GC.
-   O Baiano já vem com os 10 times dos jogos cadastrados.
-   =========================================================== */
-
-const CHAVE_CLASSIFICACAO_2027 = "bahia_classificacao_2027";
-const COMPS_CLASSIFICACAO_2027 = [
-  { id: "estadual 27",     label: "Baiano 2027" },
-  { id: "brasileiro 27",   label: "Brasileiro Série A 2027" },
-  { id: "libertadores 27", label: "Libertadores 2027" },
-];
-
-let classifComp = "estadual 27";
-let classifEditando = null;
-
-function novaLinhaClassificacao(slug) {
-  return { id: "c_" + slug, time: slug, v: 0, e: 0, d: 0, gp: 0, gc: 0 };
-}
-
-function carregarClassificacao2027() {
-  const salvo = StorageUtils.get(CHAVE_CLASSIFICACAO_2027, null) || {};
-  if (!Array.isArray(salvo["estadual 27"])) {
-    const times = [...new Set(
-      games.filter(g => g.year === "2027" && g.comp === "baiano 27").flatMap(g => [g.team1, g.team2])
-    )];
-    salvo["estadual 27"] = times.map(novaLinhaClassificacao);
-  }
-  COMPS_CLASSIFICACAO_2027.forEach(c => {
-    if (!Array.isArray(salvo[c.id])) salvo[c.id] = [];
-  });
-  return salvo;
-}
-
-let classificacao2027 = carregarClassificacao2027();
-
-function salvarClassificacao2027() {
-  StorageUtils.set(CHAVE_CLASSIFICACAO_2027, classificacao2027);
-}
-
-// Texto digitado -> slug (reaproveita a chave de teamLogos quando já existe)
-function resolverSlugTime(texto) {
-  const alvo = slugify(texto);
-  const achada = Object.keys(teamLogos).find(k => slugify(k) === alvo);
-  return achada || alvo;
-}
-
-function tabelaOrdenada(compId) {
-  return (classificacao2027[compId] || [])
-    .map(l => ({ ...l, j: l.v + l.e + l.d, p: l.v * 3 + l.e, sg: l.gp - l.gc }))
-    .sort((a, b) =>
-      (b.p - a.p) || (b.v - a.v) || (b.sg - a.sg) || (b.gp - a.gp) ||
-      getTeam(a.time).name.localeCompare(getTeam(b.time).name));
-}
-
-/* ---------- Seletor "Jogos & Agenda" / "Classificação 2027" ---------- */
-
-function toggle2027Disponivel() {
-  return activeSeason === "2027" && activeCategory === "masculino";
-}
-
-function viewClassificacaoAtiva() {
-  return toggle2027Disponivel() && activeView2027 === "classificacao";
-}
-
-// Cria (uma vez) o seletor e o contêiner da tabela logo acima do "Próximo jogo"
-function garantirViewClassificacao() {
-  let toggle = document.getElementById("viewToggle2027");
-  let view = document.getElementById("classificacaoView");
-  if (toggle && view) return { toggle, view };
-
-  const ref = document.getElementById("heroNext");
-  if (!ref || !ref.parentNode) return { toggle: null, view: null };
-
-  if (!toggle) {
-    toggle = document.createElement("div");
-    toggle.id = "viewToggle2027";
-    toggle.className = "hidden flex w-full max-w-xl mx-auto mt-4 p-1.5 gap-1.5 rounded-2xl border border-white/10 bg-navy-900/70 backdrop-blur-md";
-    ref.parentNode.insertBefore(toggle, ref);
-  }
-  if (!view) {
-    view = document.createElement("section");
-    view.id = "classificacaoView";
-    view.className = "hidden mt-6";
-    ref.parentNode.insertBefore(view, ref);
-  }
-  return { toggle, view };
-}
-
-function renderViewToggle2027() {
-  const { toggle } = garantirViewClassificacao();
-  if (!toggle) return;
-
-  const mostrar = toggle2027Disponivel();
-  toggle.classList.toggle("hidden", !mostrar);
-  if (!mostrar) { toggle.innerHTML = ""; return; }
-
-  const botao = (id, icone, rotulo) => {
-    const ativo = activeView2027 === id;
-    return `<button type="button" onclick="setView2027('${id}')" aria-pressed="${ativo}"
-      class="flex-1 px-2 sm:px-4 py-3 rounded-xl text-sm sm:text-base font-semibold whitespace-nowrap transition-all ${
-        ativo ? "bg-gold text-navy-950 shadow-md" : "text-slate-400 hover:text-white"
-      }">${icone} ${rotulo}</button>`;
-  };
-
-  toggle.innerHTML = botao("jogos", "📅", "Jogos & Agenda") + botao("classificacao", "🏆", "Classificação 2027");
-}
-
-function setView2027(view) {
-  activeView2027 = view;
-  renderApp();
-}
-
-/* ---------- Cartão "Tabela oficial · Classificação 2027" ---------- */
-
-function setClassifComp(id) {
-  classifComp = id;
-  renderClassificacao();
-}
-
-function renderClassificacao() {
-  const { view } = garantirViewClassificacao();
-  if (!view) return;
-
-  const mostrar = viewClassificacaoAtiva();
-  view.classList.toggle("hidden", !mostrar);
-  if (!mostrar) { view.innerHTML = ""; return; }
-
-  const linhas = tabelaOrdenada(classifComp);
-
-  const pills = COMPS_CLASSIFICACAO_2027.map(c => {
-    const ativo = classifComp === c.id;
-    return `<button type="button" onclick="setClassifComp('${c.id}')" aria-pressed="${ativo}"
-      class="px-5 py-2.5 rounded-full border text-sm sm:text-base font-semibold transition-colors ${
-        ativo ? "border-gold bg-gold/10 text-gold" : "border-white/10 bg-navy-950/50 text-slate-300 hover:text-white hover:border-white/30"
-      }">${c.label}</button>`;
-  }).join("");
-
-  const th = "px-1.5 sm:px-3 py-3 text-center text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400";
-  const td = "px-1.5 sm:px-3 py-4 text-center font-mono text-sm sm:text-base";
-
-  const corpo = linhas.map((l, i) => {
-    const t = getTeam(l.time);
-    const ehBahia = l.time === "bahia";
-    const sg = l.sg > 0 ? `+${l.sg}` : l.sg;
-    return `
-      <tr class="border-b border-white/10 ${ehBahia ? "bg-[#101d42]" : ""}">
-        <td class="pl-3 pr-1 sm:px-3 py-4 text-center font-mono text-sm sm:text-base text-slate-300">${i + 1}</td>
-        <td class="px-2 sm:px-3 py-4">
-          <div class="flex items-center gap-2.5">
-            <img src="${t.logo}" alt="${t.name}" class="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0" onerror="this.onerror=null; this.src='img/default.png';">
-            <span class="font-display text-base sm:text-lg truncate max-w-[4.5rem] sm:max-w-[14rem] ${ehBahia ? "text-gold font-semibold" : "text-slate-100"}">${t.name}</span>
-          </div>
-        </td>
-        <td class="${td} font-bold text-white">${l.p}</td>
-        <td class="${td} text-slate-100">${l.j}</td>
-        <td class="${td} text-emerald-400">${l.v}</td>
-        <td class="${td} text-slate-100">${l.e}</td>
-        <td class="${td} text-rose-400">${l.d}</td>
-        <td class="${td} text-slate-100">${l.gp}</td>
-        <td class="${td} text-slate-100">${l.gc}</td>
-        <td class="${td} text-slate-100">${sg}</td>
-        <td class="px-2 py-4 text-right whitespace-nowrap">
-          <button onclick="abrirModalClassificacao('${l.id}')" class="text-slate-400 hover:text-gold p-1" title="Editar time">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          </button>
-          <button onclick="removerLinhaClassificacao('${l.id}')" class="text-slate-500 hover:text-red-400 p-1" title="Remover time">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-          </button>
-        </td>
-      </tr>`;
-  }).join("");
-
-  view.innerHTML = `
-    <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-navy-900/90 to-navy-950/90 backdrop-blur-md shadow-2xl p-5 sm:p-8">
-      <p class="text-[11px] sm:text-xs font-bold tracking-[0.3em] text-gold uppercase">Tabela oficial</p>
-      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white uppercase mt-1">Classificação 2027</h2>
-
-      <div class="flex flex-wrap gap-3 mt-5">${pills}</div>
-
-      ${linhas.length ? `
-      <div class="mt-6 overflow-x-auto">
-        <table class="w-full text-left">
-          <thead>
-            <tr class="border-b-2 border-white/15">
-              <th class="pl-3 pr-1 sm:px-3 py-3 text-center text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">#</th>
-              <th class="px-2 sm:px-3 py-3 text-left text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Time</th>
-              <th class="${th} !text-white">P</th><th class="${th}">J</th><th class="${th}">V</th><th class="${th}">E</th>
-              <th class="${th}">D</th><th class="${th}">GP</th><th class="${th}">GC</th><th class="${th}">SG</th>
-              <th class="px-2 py-3"></th>
-            </tr>
-          </thead>
-          <tbody>${corpo}</tbody>
-        </table>
-      </div>` : '<p class="mt-6 text-sm text-slate-400">Nenhum time na tabela ainda.</p>'}
-
-      <div class="mt-5 flex justify-end">
-        <button type="button" onclick="abrirModalClassificacao()" class="text-xs sm:text-sm font-semibold text-gold hover:text-white transition-colors">+ Adicionar time</button>
-      </div>
-    </div>`;
-}
-
-function removerLinhaClassificacao(id) {
-  classificacao2027[classifComp] = (classificacao2027[classifComp] || []).filter(l => l.id !== id);
-  salvarClassificacao2027();
-  renderClassificacao();
-}
-
-function garantirModalClassificacao() {
-  let ov = document.getElementById("modalClassificacao");
-  if (ov) return ov;
-
-  const campo = "w-full px-3 py-2 rounded-lg bg-navy-950/60 border border-slate-700/60 text-sm text-slate-200 focus:outline-none focus:border-gold";
-  const rotulo = "block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1";
-  const opcoes = Object.keys(teamLogos).map(k => `<option value="${getTeam(k).name}"></option>`).join("");
-  const num = (id, nome) => `<div><label class="${rotulo}">${nome}</label><input id="${id}" type="text" inputmode="numeric" maxlength="3" placeholder="0" class="${campo} text-center"></div>`;
-
-  ov = document.createElement("div");
-  ov.id = "modalClassificacao";
-  ov.style.display = "none";
-  ov.className = "fixed inset-0 z-50 items-center justify-center p-4 bg-black/70";
-  ov.innerHTML = `
-    <form class="w-full max-w-md rounded-2xl border border-white/10 bg-navy-900 p-5 max-h-full overflow-y-auto">
-      <h3 id="cTitulo" class="font-display text-lg text-white mb-4">Adicionar time</h3>
-      <div class="mb-3">
-        <label class="${rotulo}">Time</label>
-        <input id="cTime" type="text" list="cTimes" autocomplete="off" class="${campo}">
-        <datalist id="cTimes">${opcoes}</datalist>
-      </div>
-      <div class="grid grid-cols-3 gap-3 mb-3">${num("cV", "Vitórias")}${num("cE", "Empates")}${num("cD", "Derrotas")}</div>
-      <div class="grid grid-cols-2 gap-3 mb-3">${num("cGP", "Gols pró")}${num("cGC", "Gols contra")}</div>
-      <p class="text-[11px] text-slate-500 mb-2">Pontos, jogos e saldo são calculados automaticamente.</p>
-      <p id="cErro" class="text-xs text-red-400 min-h-[1rem] mb-2"></p>
-      <div class="flex gap-2">
-        <button type="button" id="cCancelar" class="flex-1 py-2 rounded-xl text-xs font-semibold border border-slate-700/60 bg-navy-950/50 text-slate-300 hover:text-white">Cancelar</button>
-        <button type="submit" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-gold text-navy-950">Salvar</button>
-      </div>
-    </form>`;
-  document.body.appendChild(ov);
-
-  ov.addEventListener("click", (e) => { if (e.target === ov) fecharModalClassificacao(); });
-  ov.querySelector("#cCancelar").addEventListener("click", fecharModalClassificacao);
-  ["cV", "cE", "cD", "cGP", "cGC"].forEach(id => {
-    ov.querySelector("#" + id).addEventListener("input", (e) => {
-      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3);
-    });
-  });
-
-  ov.querySelector("form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const q = id => ov.querySelector("#" + id);
-    const nome = q("cTime").value.trim();
-
-    if (!nome) { q("cErro").textContent = "Informe o time."; return; }
-
-    const slug = resolverSlugTime(nome);
-    const lista = classificacao2027[classifComp] || (classificacao2027[classifComp] = []);
-    if (lista.some(l => l.time === slug && l.id !== classifEditando)) {
-      q("cErro").textContent = "Esse time já está na tabela.";
-      return;
-    }
-    q("cErro").textContent = "";
-
-    const n = id => Math.max(0, parseInt(q(id).value, 10) || 0);
-    const linha = {
-      id: classifEditando || ("c_" + cryptoId()),
-      time: slug,
-      v: n("cV"), e: n("cE"), d: n("cD"), gp: n("cGP"), gc: n("cGC")
-    };
-
-    const i = lista.findIndex(l => l.id === classifEditando);
-    if (i !== -1) lista[i] = linha; else lista.push(linha);
-
-    salvarClassificacao2027();
-    fecharModalClassificacao();
-    renderClassificacao();
-  });
-
-  return ov;
-}
-
-function abrirModalClassificacao(id) {
-  const ov = garantirModalClassificacao();
-  const q = sel => ov.querySelector("#" + sel);
-  const l = id ? (classificacao2027[classifComp] || []).find(x => x.id === id) : null;
-  classifEditando = l ? l.id : null;
-
-  q("cTitulo").textContent = l ? "Editar time" : "Adicionar time";
-  q("cErro").textContent = "";
-  q("cTime").value = l ? getTeam(l.time).name : "";
-  q("cV").value = l ? l.v : "";
-  q("cE").value = l ? l.e : "";
-  q("cD").value = l ? l.d : "";
-  q("cGP").value = l ? l.gp : "";
-  q("cGC").value = l ? l.gc : "";
-
-  ov.style.display = "flex";
-}
-
-function fecharModalClassificacao() {
-  classifEditando = null;
-  const ov = document.getElementById("modalClassificacao");
   if (ov) ov.style.display = "none";
 }
 
@@ -1912,10 +1496,10 @@ function initThemeToggle() {
 
 function setCategory(category) {
   activeCategory = category;
-  
+
   const btnM = document.getElementById("btnCategoryMasculino");
   const btnF = document.getElementById("btnCategoryFeminino");
-  
+
   if (category === "masculino") {
     if (btnM) btnM.className = "px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-gold text-navy-950 shadow-md";
     if (btnF) btnF.className = "px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white";
@@ -1923,11 +1507,11 @@ function setCategory(category) {
     if (btnF) btnF.className = "px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-gold text-navy-950 shadow-md";
     if (btnM) btnM.className = "px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white";
   }
-  
+
   activeTab = "todos";
   activeSub = "todos";
   activeMandoFilter = "todos";
-  
+
   renderApp();
 }
 
@@ -1953,7 +1537,7 @@ function editGame(id) {
   if (modalTitle) modalTitle.textContent = "Editar jogo";
   if (submitLabel) submitLabel.textContent = "Atualizar jogo";
 
-  if (document.getElementById("fComp")) document.getElementById("fComp").value = (game.comp || "brasileiro").replace(/ 27$/, "");
+  if (document.getElementById("fComp")) document.getElementById("fComp").value = game.comp || "brasileiro";
   if (document.getElementById("fRound")) document.getElementById("fRound").value = game.round || "";
   if (document.getElementById("fTime")) document.getElementById("fTime").value = game.time || "20:00";
   if (document.getElementById("fStadium")) document.getElementById("fStadium").value = game.stadium || "";
@@ -1961,7 +1545,7 @@ function editGame(id) {
 
   if (game.date && game.date.includes("/") && document.getElementById("fDate")) {
     const [d, m] = game.date.split("/");
-    document.getElementById("fDate").value = `${game.year || "2026"}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    document.getElementById("fDate").value = `${game.year || activeSeason || "2026"}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
   }
 
   const emCasa = game.team1 === "bahia";
@@ -1975,7 +1559,7 @@ function editGame(id) {
     const isActive = (emCasa && isCasaBtn) || (!emCasa && !isCasaBtn);
 
     btn.classList.toggle("active", isActive);
-    btn.className = isActive 
+    btn.className = isActive
       ? "mando-btn active flex-1 py-2 rounded-xl text-xs font-semibold border border-rose-600 bg-rose-950/40 text-white transition-all"
       : "mando-btn flex-1 py-2 rounded-xl text-xs font-semibold border border-slate-700/60 bg-navy-950/50 text-slate-300 hover:text-white transition-all";
   });
@@ -2007,7 +1591,7 @@ function initHamburgerMenu() {
 
     newBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      
+
       const isHidden = mobileMenu.classList.toggle('hidden');
       mobileMenu.classList.toggle('flex', !isHidden);
 
@@ -2055,6 +1639,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (modalTitle) modalTitle.textContent = "Adicionar jogo";
     if (submitLabel) submitLabel.textContent = "Salvar jogo";
     if (gameForm) gameForm.reset();
+    const dateInput = document.getElementById("fDate");
+    if (dateInput) dateInput.value = `${activeSeason}-01-01`;
     if (modal) modal.classList.remove("hidden");
   };
 
@@ -2070,8 +1656,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (gameForm) {
     gameForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      
-      let comp = document.getElementById("fComp").value;
+
+      const comp = document.getElementById("fComp").value;
       const round = document.getElementById("fRound").value || "Rodada";
       const dateRaw = document.getElementById("fDate").value;
       const time = document.getElementById("fTime").value || "20:00";
@@ -2085,9 +1671,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const parts = dateRaw.split("-");
         dateFmt = `${parts[2]}/${parts[1]}`;
         yearFmt = parts[0];
-      }
-      if (yearFmt === "2027" && activeCategory === "masculino" && !/ 27$/.test(comp)) {
-        comp = comp + " 27";
       }
 
       const mandoBtn = document.querySelector(".mando-btn.active");
