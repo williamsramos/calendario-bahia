@@ -9,6 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="shortcut icon" href="bahia-logo.png" type="image/x-icon">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="bahia-logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bahia">
+<meta name="theme-color" content="#00468C">
 
 <!-- Tailwind config -->
 <script>
@@ -33,7 +39,7 @@
 </head>
 <body class="font-body bg-navy-950 text-slate-200 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
-  <!-- Fundo com a imagem do Camp Nou -->
+  <!-- Fundo com a imagem da Arena Fonte Nova -->
   <div class="absolute inset-0 bg-cover bg-center pointer-events-none" style="background-image: url('arena_fonte_nova.jpg');"></div>
   <div class="absolute inset-0 bg-navy-950/85 backdrop-blur-[2px] pointer-events-none"></div>
   <div class="absolute inset-0 bg-gradient-to-tr from-garnet/30 via-transparent to-blaugrana/30 pointer-events-none"></div>
@@ -59,7 +65,7 @@
     <!-- Escudo Central -->
     <div class="relative w-32 h-32 mx-auto rounded-full flex items-center justify-center font-display font-bold text-4xl text-white shadow-2xl transition-transform hover:scale-105 duration-500"
          style="background: conic-gradient(from 180deg, #E31C22 0 50%, #00468C 50% 100%); box-shadow: 0 0 0 5px #FFC72C55, 0 20px 25px -5px rgba(0, 0, 0, 0.5);">
-      <img src="bahia-logo.png" alt="Escudo Barcelona">
+      <img src="bahia-logo.png" alt="Escudo Bahia">
     </div>
 
     <div>
@@ -105,5 +111,14 @@
   </footer>
 
   <script src="utils.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/calendario-bahia/sw.js", { scope: "/calendario-bahia/" })
+          .catch((err) => console.error("Erro ao registrar Service Worker:", err));
+      });
+    }
+  </script>
 </body>
 </html>
