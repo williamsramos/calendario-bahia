@@ -1,19 +1,19 @@
 {
   "name": "EC Bahia — Portal Oficial",
   "short_name": "EC Bahia",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#080D1A",
   "theme_color": "#00468C",
   "icons": [
     {
-      "src": "/bahia-logo.png",
+      "src": "bahia-logo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/bahia-logo.png",
+      "src": "bahia-logo.png",
       "sizes": "512x512",
       "type": "image/png"
     }

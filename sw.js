@@ -1,4 +1,4 @@
-const CACHE_NAME = "calendario-bahia-v4";
+const CACHE_NAME = "calendario-bahia-v5";
 const BASE = new URL(self.registration.scope).pathname;
 
 const ASSETS = [
