@@ -111,14 +111,17 @@
   </footer>
 
   <script src="utils.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker
-          .register("/calendario-bahia/sw.js", { scope: "/calendario-bahia/" })
-          .catch((err) => console.error("Erro ao registrar Service Worker:", err));
-      });
-    }
-  </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      const basePath = window.location.pathname.endsWith("/")
+        ? window.location.pathname
+        : window.location.pathname.replace(/[^/]+$/, "");
+      navigator.serviceWorker
+        .register(`${basePath}sw.js`, { scope: basePath })
+        .catch((err) => console.error("Erro ao registrar Service Worker:", err));
+    });
+  }
+</script>
 </body>
 </html>
